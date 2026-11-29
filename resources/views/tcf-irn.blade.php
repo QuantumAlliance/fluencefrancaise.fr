@@ -134,14 +134,15 @@
             $course['dateModified'] = $updatedIso;
         }
 
-        // EN: BreadcrumbList lists only Home and the current page (developer guide §6)
+        // Match the visible breadcrumb required by the TCF IRN page specification.
         $breadcrumbItems = $isFr ? [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => 'https://fluencefrancaise.fr/fr/'],
             ['@type' => 'ListItem', 'position' => 2, 'name' => 'Examens', 'item' => 'https://fluencefrancaise.fr/fr/#exams'],
             ['@type' => 'ListItem', 'position' => 3, 'name' => 'TCF IRN', 'item' => $canonicalUrl],
         ] : [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'TCF IRN', 'item' => $canonicalUrl],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Exams', 'item' => 'https://fluencefrancaise.fr/en/#exams'],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => 'TCF IRN', 'item' => $canonicalUrl],
         ];
 
         $jsonLd = [
@@ -170,6 +171,10 @@
     <!-- Shared tricolor theme (fonts, tailwind config, components, aurora) -->
     @include('partials.theme')
 
+    @unless($isFr)
+        @include('partials.tcf-irn-en-styles')
+    @endunless
+
     @include('partials.custom-scripts-head')
 </head>
 
@@ -180,6 +185,9 @@
         <!-- Top Site Header (Floating pill navbar) -->
         @include('partials.header')
 
+        @unless($isFr)
+            @include('partials.tcf-irn-en')
+        @else
         <main class="flex-grow">
             <!-- hero -->
             <section
@@ -1145,6 +1153,7 @@
                 </div>
             </section>
         </main>
+        @endunless
 
         <!-- FOOTER: Standard Unified Component -->
         @include('partials.footer')
