@@ -118,25 +118,33 @@
         </div>
     </section>
 
-    <section class="exam-section" aria-labelledby="tcf-irn-faq">
-        <div class="exam-container">
-            <h2 id="tcf-irn-faq">TCF IRN FAQ</h2>
-            @foreach($faqs as $faq)
-                <h3>{{ $faq['q'] }}</h3>
-                <p>{!! $faq['a'] !!}</p>
-            @endforeach
-        </div>
-    </section>
+    @include('partials.faq-section', [
+        'sectionId' => 'tcf-irn-faq',
+        'title' => 'TCF IRN FAQ',
+        'eyebrow' => 'YOUR QUESTIONS, ANSWERED',
+        'description' => 'Clear answers before you take your next step.',
+        'contactText' => 'Have another question?',
+        'contactUrl' => '/en/contact/',
+        'faqs' => $faqs,
+        'questionHeading' => true,
+    ])
 
-    <section class="exam-section" aria-labelledby="tcf-irn-enroll">
-        <div class="exam-container">
-            <h2 id="tcf-irn-enroll">Your level. The required level. We close the gap.</h2>
-            <p>Your first class sets your level in each section and the plan to reach the one your application needs. You choose the pace: 2 or 4 hours a week.</p>
-            <div class="exam-enrollment">
-                <a href="/register" class="btn btn-primary btn-lg">Enroll now</a>
-                <p class="exam-helper">Live classes on Google Meet · 1:1 or small group · Student portal included</p>
-            </div>
-            <p class="exam-referral">Coming with a friend? €50 off per month, for you and for them. <a href="/en/contact/#referral">Contact us</a></p>
+    <section class="py-16 sm:py-20 bg-white" id="tcf-irn-enroll">
+        @include('partials.cta-banner', [
+            'sectionClass' => '',
+            'eyebrow' => "LET'S GET YOU THERE",
+            'title' => "Your level. The required level.<br class='hidden sm:inline'> We close the gap.",
+            'description' => 'Your first class sets your level in each section and the plan to reach the one your application needs. You choose the pace: 2 or 4 hours a week.',
+            'primaryButtonText' => 'Enroll now',
+            'primaryButtonUrl' => '/register',
+            'showSecondaryButton' => true,
+            'secondaryButtonText' => 'Talk to us',
+            'secondaryButtonUrl' => '/en/contact/',
+            'helperText' => 'Live classes on Google Meet · 1:1 or small group · Student portal included',
+            'referralNote' => null,
+        ])
+        <div class="exam-container mt-8 text-center text-sm text-slate-500 leading-relaxed [&_a]:underline [&_a]:underline-offset-4">
+            <p>Coming with a friend? €50 off per month, for you and for them. <a href="/en/contact/#referral" class="font-semibold text-[#0055A4]">Contact us</a></p>
             <p class="exam-sources">Sources: <a href="https://www.france-education-international.fr/article/tcf-integration-residence-et-nationalite" target="_blank" rel="noopener">France Éducation international – TCF IRN</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2213" target="_blank" rel="noopener">Service-public.fr – citizenship</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N110" target="_blank" rel="noopener">Service-public.fr – residence cards</a></p>
         </div>
     </section>

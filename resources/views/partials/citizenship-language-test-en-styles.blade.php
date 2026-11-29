@@ -5,14 +5,14 @@
     .citizenship-spec .goal-section:nth-of-type(even) { background: var(--mist); }
     .citizenship-spec .goal-hero { padding-top: 9rem; }
     .citizenship-spec .goal-breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; font-size: .875rem; color: #475569; }
-    .citizenship-spec h1 { max-width: 52rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.15; color: var(--navy); }
-    .citizenship-spec h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--navy); }
-    .citizenship-spec h3 { margin-top: 2rem; margin-bottom: .75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: var(--navy); }
-    .citizenship-spec p, .citizenship-spec li { font-size: 1rem; line-height: 1.75; }
-    .citizenship-spec p + p { margin-top: 1rem; }
+    .citizenship-spec .goal-section h1 { max-width: 52rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.15; color: var(--navy); }
+    .citizenship-spec .goal-section h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--navy); }
+    .citizenship-spec .goal-section h3 { margin-top: 2rem; margin-bottom: .75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: var(--navy); }
+    .citizenship-spec .goal-section p, .citizenship-spec .goal-section li { font-size: 1rem; line-height: 1.75; }
+    .citizenship-spec .goal-section p + p { margin-top: 1rem; }
     .citizenship-spec .goal-updated { margin-block: 1rem; font-size: .875rem; color: #475569; }
     .citizenship-spec .goal-subhead { max-width: 48rem; }
-    .citizenship-spec a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .citizenship-spec .goal-section a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
     .citizenship-spec :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     .citizenship-spec .goal-enrollment { margin-top: 2rem; }
     .citizenship-spec .goal-helper { margin-top: 1rem; font-size: .875rem; color: #475569; }
@@ -32,7 +32,6 @@
     .citizenship-spec .goal-steps { padding-left: 1.75rem; list-style: decimal; }
     .citizenship-spec .goal-steps li { padding-left: .5rem; margin-bottom: 1rem; }
     .citizenship-spec .goal-comparison-link { margin-top: 1.5rem; }
-    .citizenship-spec .goal-referral { margin-top: 2rem; }
     .citizenship-spec .goal-sources { margin-top: 1.5rem; font-size: .875rem; }
     @media (max-width: 600px) {
         .citizenship-spec .goal-container { width: calc(100% - 2rem); }

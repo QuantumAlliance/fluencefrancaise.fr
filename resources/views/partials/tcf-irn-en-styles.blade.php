@@ -5,14 +5,14 @@
     .tcf-irn-spec .exam-section:nth-of-type(even) { background: var(--mist); }
     .tcf-irn-spec .exam-hero { padding-top: 9rem; }
     .tcf-irn-spec .exam-breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; font-size: .875rem; color: #475569; }
-    .tcf-irn-spec h1 { max-width: 52rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.15; color: var(--navy); }
-    .tcf-irn-spec h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--navy); }
-    .tcf-irn-spec h3 { margin-top: 2rem; margin-bottom: .75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: var(--navy); }
-    .tcf-irn-spec p, .tcf-irn-spec li { font-size: 1rem; line-height: 1.75; }
-    .tcf-irn-spec p + p { margin-top: 1rem; }
+    .tcf-irn-spec .exam-section h1 { max-width: 52rem; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; line-height: 1.15; color: var(--navy); }
+    .tcf-irn-spec .exam-section h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; color: var(--navy); }
+    .tcf-irn-spec .exam-section h3 { margin-top: 2rem; margin-bottom: .75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; color: var(--navy); }
+    .tcf-irn-spec .exam-section p, .tcf-irn-spec .exam-section li { font-size: 1rem; line-height: 1.75; }
+    .tcf-irn-spec .exam-section p + p { margin-top: 1rem; }
     .tcf-irn-spec .exam-updated { margin-block: 1rem; font-size: .875rem; color: #475569; }
     .tcf-irn-spec .exam-subhead { max-width: 48rem; }
-    .tcf-irn-spec a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .tcf-irn-spec .exam-section a:not(.btn) { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
     .tcf-irn-spec a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
     .tcf-irn-spec .exam-enrollment { margin-top: 2rem; }
     .tcf-irn-spec .exam-helper { margin-top: 1rem; font-size: .875rem; color: #475569; }
@@ -31,7 +31,6 @@
     .tcf-irn-spec .exam-steps { padding-left: 1.75rem; list-style: decimal; }
     .tcf-irn-spec .exam-steps li { padding-left: .5rem; margin-bottom: 1rem; }
     .tcf-irn-spec .exam-level-note { margin-top: 1.5rem; }
-    .tcf-irn-spec .exam-referral { margin-top: 2rem; }
     .tcf-irn-spec .exam-sources { margin-top: 1.5rem; font-size: .875rem; }
     @media (max-width: 600px) {
         .tcf-irn-spec .exam-container { width: calc(100% - 2rem); }

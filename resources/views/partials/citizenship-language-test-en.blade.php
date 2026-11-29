@@ -96,26 +96,34 @@
         </div>
     </section>
 
-    <section class="goal-section" aria-labelledby="citizenship-faq">
-        <div class="goal-container">
-            <h2 id="citizenship-faq">FAQ</h2>
-            @foreach($faqs as $faq)
-                <h3>{{ $faq['q'] }}</h3>
-                <p>{!! $faq['a'] !!}</p>
-            @endforeach
-        </div>
-    </section>
+    @include('partials.faq-section', [
+        'sectionId' => 'citizenship-faq',
+        'title' => 'FAQ',
+        'eyebrow' => 'YOUR QUESTIONS, ANSWERED',
+        'description' => 'Clear answers before you take your next step.',
+        'contactText' => 'Have another question?',
+        'contactUrl' => '/en/contact/',
+        'faqs' => $faqs,
+        'questionHeading' => true,
+    ])
 
-    <section class="goal-section" aria-labelledby="citizenship-enroll">
-        <div class="goal-container">
-            <h2 id="citizenship-enroll">Your level. The required level. We close the gap.</h2>
-            <p>Your first class places your 4 skills against B2 and sets the plan to get there. You choose the pace: 2 or 4 hours a week.</p>
-            <div class="goal-enrollment">
-                <a href="/register" class="btn btn-primary btn-lg">Enroll now</a>
-                <p class="goal-helper">Live classes on Google Meet · 1:1 or small group · Student portal included</p>
-            </div>
-            <p class="goal-referral">Coming with a friend? €50 off per month, for you and for them. <a href="{{ $referralUrl }}">Contact us</a></p>
-            <p>Applying for a residence card rather than citizenship? <a href="{{ $permitUrl }}">See the A2 and B1 rules</a>.</p>
+    <section class="py-16 sm:py-20 bg-white" id="citizenship-enroll">
+        @include('partials.cta-banner', [
+            'sectionClass' => '',
+            'eyebrow' => "LET'S GET YOU THERE",
+            'title' => "Your level. The required level.<br class='hidden sm:inline'> We close the gap.",
+            'description' => 'Your first class places your 4 skills against B2 and sets the plan to get there. You choose the pace: 2 or 4 hours a week.',
+            'primaryButtonText' => 'Enroll now',
+            'primaryButtonUrl' => '/register',
+            'showSecondaryButton' => true,
+            'secondaryButtonText' => 'Talk to us',
+            'secondaryButtonUrl' => '/en/contact/',
+            'helperText' => 'Live classes on Google Meet · 1:1 or small group · Student portal included',
+            'referralNote' => null,
+        ])
+        <div class="goal-container mt-8 text-center text-sm text-slate-500 leading-relaxed [&_a]:underline [&_a]:underline-offset-4">
+            <p>Coming with a friend? €50 off per month, for you and for them. <a href="{{ $referralUrl }}" class="font-semibold text-[#0055A4]">Contact us</a></p>
+            <p class="mt-3">Applying for a residence card rather than citizenship? <a href="{{ $permitUrl }}">See the A2 and B1 rules</a>.</p>
             <p class="goal-sources">Sources: <a href="{{ $spCitizenship }}" target="_blank" rel="noopener">Service-public.fr – citizenship</a> · <a href="{{ $spCards }}" target="_blank" rel="noopener">Service-public.fr – residence cards</a></p>
         </div>
     </section>
