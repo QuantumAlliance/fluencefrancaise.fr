@@ -10,6 +10,7 @@
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo e($isFr ? 'fr' : 'en'); ?>">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -121,7 +122,8 @@
             ]
         ];
     ?>
-    <script type="application/ld+json"><?php echo json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+    <script
+        type="application/ld+json"><?php echo json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
 
     <?php echo $__env->make('partials.favicon', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
@@ -136,7 +138,10 @@
                 foreach ($scripts as $script) {
                     $scriptCode = is_array($script) ? ($script['code'] ?? '') : $script;
                     $placement = is_array($script) ? ($script['placement'] ?? 'head') : 'head';
-                    if (!empty(trim($scriptCode)) && $placement === 'head') { $hasHeadScripts = true; break; }
+                    if (!empty(trim($scriptCode)) && $placement === 'head') {
+                        $hasHeadScripts = true;
+                        break;
+                    }
                 }
             }
         ?>
@@ -389,8 +394,32 @@
             ['fa-globe', 'A1–B2 resources', 'Sorted by CEFR level'],
             ['fa-desktop', 'Student portal', 'All your materials in one place'],
         ];
+
+        // Hero review badge. Values can be overridden from the settings table
+        // (reviews_count, reviews_rating, reviews_url, reviews_source).
+        $reviewsRaw = trim((string) ($settings['reviews_count'] ?? '100+'));
+        $reviewsPlus = str_ends_with($reviewsRaw, '+');
+        $reviewsNumber = (int) preg_replace('/\D+/', '', $reviewsRaw);
+        $reviewsRating = max(0, min(5, (float) str_replace(',', '.', (string) ($settings['reviews_rating'] ?? 5))));
+        $reviewsUrl = trim((string) ($settings['reviews_url'] ?? ''));
+        $reviewsSource = trim((string) ($settings['reviews_source'] ?? 'Focus Frame French'));
+        $showReviews = $reviewsNumber > 0 && $reviewsRating > 0;
+
+        $reviewsCountText = $isFr
+            ? number_format($reviewsNumber, 0, ',', "\u{202F}")
+            : number_format($reviewsNumber, 0, '.', ',');
+        $reviewsRatingText = number_format($reviewsRating, 1, $isFr ? ',' : '.', '');
+        $reviewsLabel = $isFr
+            ? ($reviewsPlus ? 'Plus de ' : '') . $reviewsCountText . "\u{00A0}avis Google"
+            : $reviewsCountText . ($reviewsPlus ? '+' : '') . ' Google reviews';
+        $reviewsSrText = $isFr
+            ? 'Noté ' . $reviewsRatingText . ' sur 5 d’après ' . ($reviewsPlus ? 'plus de ' : '') . $reviewsCountText . "\u{00A0}avis Google" . ($reviewsSource ? ' pour ' . $reviewsSource : '') . '.'
+            : 'Rated ' . $reviewsRatingText . ' out of 5 from ' . $reviewsLabel . ($reviewsSource ? ' for ' . $reviewsSource : '') . '.';
+        $reviewsFullStars = (int) floor($reviewsRating);
+        $reviewsHalfStar = ($reviewsRating - $reviewsFullStars) >= 0.5;
     ?>
 </head>
+
 <body class="antialiased bg-white">
     <?php if(isset($settings['custom_scripts'])): ?>
         <?php
@@ -400,7 +429,10 @@
                 foreach ($scripts as $script) {
                     $scriptCode = is_array($script) ? ($script['code'] ?? '') : $script;
                     $placement = is_array($script) ? ($script['placement'] ?? 'head') : 'head';
-                    if (!empty(trim($scriptCode)) && $placement === 'body') { $hasBodyScripts = true; break; }
+                    if (!empty(trim($scriptCode)) && $placement === 'body') {
+                        $hasBodyScripts = true;
+                        break;
+                    }
                 }
             }
         ?>
@@ -428,32 +460,105 @@
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
                 <div class="max-w-3xl mx-auto text-center">
                     <div class="reveal">
+                        
                         <div class="inline-flex flex-col items-center justify-center gap-1.5 mb-2">
-                            <span class="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-primary-600"><?php echo e($isFr ? 'Cours en direct' : 'Live online classes'); ?></span>
+                            <span
+                                class="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-primary-600"><?php echo e($isFr ? 'Cours en direct' : 'Live online classes'); ?></span>
                             <span class="tricolor my-1" style="height:3.5px;width:48px;"><i></i><i></i><i></i></span>
-                            <span class="text-xs sm:text-sm font-semibold tracking-wide text-primary-700/85"><?php echo e($isFr ? 'TCF IRN · TEF IRN · DELF · Test fide · Examen civique' : 'TCF IRN · TEF IRN · DELF · fide test · Civic exam'); ?></span>
+                            <span
+                                class="text-xs sm:text-sm font-semibold tracking-wide text-primary-700/85"><?php echo e($isFr ? 'TCF IRN · TEF IRN · DELF · Test fide · Examen civique' : 'TCF IRN · TEF IRN · DELF · fide test · Civic exam'); ?></span>
                         </div>
-                        <h1 class="mt-5 text-[2.7rem] leading-[1.04] md:text-6xl <?php echo e($isFr ? 'lg:text-[4.25rem]' : 'lg:text-7xl'); ?> font-semibold text-ink tracking-tight">
+                        <h1
+                            class="mt-5 text-[2.7rem] leading-[1.04] md:text-6xl <?php echo e($isFr ? 'lg:text-[4.25rem]' : 'lg:text-7xl'); ?> font-semibold text-ink tracking-tight">
                             <?php if($isFr): ?>
-                                <span class="md:block">Des cours de français pour </span><span class="md:block">la vie que vous construisez </span><span class="md:block">en <span class="swish text-primary-600">France ou en Suisse</span>.</span>
+                                <span class="md:block">Des cours de français pour </span><span class="md:block">la vie que
+                                    vous construisez </span><span class="md:block">en <span
+                                        class="swish text-primary-600">France ou en Suisse</span>.</span>
                             <?php else: ?>
-                                French classes for the life you're building in <span class="swish text-primary-600">France or Switzerland</span>.
+                                French classes for the life you're building in <span class="swish text-primary-600">France
+                                    or Switzerland</span>.
                             <?php endif; ?>
                         </h1>
                         <p class="mt-6 text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
                             <?php echo e($isFr
-                                ? 'Titre de séjour, naturalisation, permis C : chaque démarche exige un niveau précis. Nous mesurons le vôtre dès le premier cours, puis nous comblons l\'écart, en direct avec un tuteur.'
-                                : 'Residence card, citizenship, C permit: every application requires a specific level. We measure yours in your first class, then close the gap, live with a tutor.'); ?>
+    ? 'Titre de séjour, naturalisation, permis C : chaque démarche exige un niveau précis. Nous mesurons le vôtre dès le premier cours, puis nous comblons l\'écart, en direct avec un tuteur.'
+    : 'Residence card, citizenship, C permit: every application requires a specific level. We measure yours in your first class, then close the gap, live with a tutor.'); ?>
 
                         </p>
                         <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-                            <a href="/register" class="btn btn-primary btn-lg"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?> <i class="fas fa-arrow-right text-xs"></i></a>
-                            <a href="<?php echo e($isFr ? '#tarifs' : '#pricing'); ?>" class="btn btn-ghost btn-lg"><?php echo e($isFr ? 'Voir les tarifs' : 'See pricing'); ?></a>
+                            <a href="/register" class="btn btn-primary btn-lg"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?>
+
+                                <i class="fas fa-arrow-right text-xs"></i></a>
+                            <a href="<?php echo e($isFr ? '#tarifs' : '#pricing'); ?>"
+                                class="btn btn-ghost btn-lg"><?php echo e($isFr ? 'Voir les tarifs' : 'See pricing'); ?></a>
                         </div>
-                        <div class="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-600">
-                            <span class="inline-flex items-center gap-2"><i class="fas fa-user-group text-primary-600"></i> <?php echo e($isFr ? 'Particulier ou mini-groupe de 2 à 5' : '1:1 or groups of 2–5'); ?></span>
-                            <span class="inline-flex items-center gap-2"><i class="fas fa-video text-primary-600"></i> <?php echo e($isFr ? 'En direct sur Google Meet' : 'Live on Google Meet'); ?></span>
-                            <span class="inline-flex items-center gap-2"><i class="fas fa-route text-primary-600"></i> <?php echo e($isFr ? 'A1 → B2 + TCF, TEF, DELF, fide' : 'A1 → B2 + TCF, TEF, DELF, fide'); ?></span>
+                        <?php if($showReviews): ?>
+                            
+                            <div class="mt-7 flex justify-center">
+                                <<?php echo e($reviewsUrl ? 'a' : 'div'); ?>
+
+                                    <?php if($reviewsUrl): ?> href="<?php echo e($reviewsUrl); ?>" target="_blank" rel="noopener noreferrer"
+                                    <?php endif; ?>
+                                    class="review-badge group transition-all duration-300 inline-flex flex-wrap items-center
+                                    justify-center gap-x-3 gap-y-1 rounded-2xl sm:rounded-full bg-white/80 backdrop-blur-md
+                                    border border-white px-4 sm:px-5 py-2 shadow-soft ring-1 ring-[#16213E]/5 <?php echo e($reviewsUrl ? 'hover:-translate-y-0.5 hover:shadow-card hover:bg-white' : ''); ?>">
+                                    <span class="sr-only"><?php echo e($reviewsSrText); ?></span>
+                                    <span class="inline-flex items-center gap-2" aria-hidden="true">
+                                        <span class="inline-flex items-center gap-0.5 text-[13px] text-[#FBBC04]">
+                                            <?php for($s = 1; $s <= 5; $s++): ?>
+                                                <?php if($s <= $reviewsFullStars): ?>
+                                                    <i class="fas fa-star"></i>
+                                                <?php elseif($s === $reviewsFullStars + 1 && $reviewsHalfStar): ?>
+                                                    <i class="fas fa-star-half-stroke"></i>
+                                                <?php else: ?>
+                                                    <i class="far fa-star"></i>
+                                                <?php endif; ?>
+                                            <?php endfor; ?>
+                                        </span>
+                                        <span
+                                            class="font-display text-[15px] font-bold leading-none text-ink"><?php echo e($reviewsRatingText); ?></span>
+                                    </span>
+                                    <span class="hidden sm:block h-4 w-px bg-slate-200" aria-hidden="true"></span>
+                                    <span
+                                        class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-slate-600"
+                                        aria-hidden="true">
+                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 48 48" focusable="false">
+                                            <path fill="#FFC107"
+                                                d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+                                            <path fill="#FF3D00"
+                                                d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                                            <path fill="#4CAF50"
+                                                d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                                            <path fill="#1976D2"
+                                                d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
+                                        </svg>
+                                        <span class="whitespace-nowrap"><?php echo e($reviewsLabel); ?></span>
+                                    </span>
+                                    <?php if($reviewsSource || $reviewsUrl): ?>
+                                        <span class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm"
+                                            aria-hidden="true">
+                                            <?php if($reviewsSource): ?>
+                                                <span class="hidden sm:inline -ml-1.5 text-slate-400">·</span>
+                                                <span
+                                                    class="font-semibold text-[#002654] whitespace-nowrap"><?php echo e($reviewsSource); ?></span>
+                                            <?php endif; ?>
+                                            <?php if($reviewsUrl): ?>
+                                                <i
+                                                    class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-primary-600"></i>
+                                            <?php endif; ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </<?php echo e($reviewsUrl ? 'a' : 'div'); ?>>
+                            </div>
+                        <?php endif; ?>
+                        <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-600">
+                            <span class="inline-flex items-center gap-2"><i
+                                    class="fas fa-user-group text-primary-600"></i>
+                                <?php echo e($isFr ? 'Particulier ou mini-groupe de 2 à 5' : '1:1 or groups of 2–5'); ?></span>
+                            <span class="inline-flex items-center gap-2"><i class="fas fa-video text-primary-600"></i>
+                                <?php echo e($isFr ? 'En direct sur Google Meet' : 'Live on Google Meet'); ?></span>
+                            <span class="inline-flex items-center gap-2"><i class="fas fa-route text-primary-600"></i>
+                                <?php echo e($isFr ? 'A1 → B2 + TCF, TEF, DELF, fide' : 'A1 → B2 + TCF, TEF, DELF, fide'); ?></span>
                         </div>
                     </div>
                 </div>
@@ -464,34 +569,45 @@
         <section class="py-16 md:py-24 bg-mist">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl reveal">
-                    <span class="eyebrow"><span class="tricolor"><i></i><i></i><i></i></span> <?php echo e($isFr ? 'Ce que nous faisons' : 'What we do'); ?></span>
+                    <span class="eyebrow"><span class="tricolor"><i></i><i></i><i></i></span>
+                        <?php echo e($isFr ? 'Ce que nous faisons' : 'What we do'); ?></span>
                     <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink">
                         <?php if($isFr): ?>
-                            Du français de base au niveau exigé par <span class="swish text-primary-600">votre dossier</span>
+                            Du français de base au niveau exigé par <span class="swish text-primary-600">votre
+                                dossier</span>
                         <?php else: ?>
-                            From basic French to the level your <span class="swish text-primary-600">application requires</span>
+                            From basic French to the level your <span class="swish text-primary-600">application
+                                requires</span>
                         <?php endif; ?>
                     </h2>
-                    <p class="mt-5 text-lg text-slate-600 leading-relaxed"><?php echo e($isFr ? 'Que vous partiez de zéro ou que vous soyez proche du B2, chaque cours sert un seul objectif : le niveau qu\'exige votre titre de séjour, votre naturalisation ou votre permis.' : 'Whether you\'re starting from zero or close to B2, every class serves one goal: the level your residence card, citizenship or permit requires.'); ?></p>
+                    <p class="mt-5 text-lg text-slate-600 leading-relaxed">
+                        <?php echo e($isFr ? 'Que vous partiez de zéro ou que vous soyez proche du B2, chaque cours sert un seul objectif : le niveau qu\'exige votre titre de séjour, votre naturalisation ou votre permis.' : 'Whether you\'re starting from zero or close to B2, every class serves one goal: the level your residence card, citizenship or permit requires.'); ?>
+
+                    </p>
                 </div>
 
                 <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <?php $__currentLoopData = $skills; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="reveal card-glow bg-white rounded-3xl border border-slate-100 p-7 <?php echo e($i === 4 ? 'lg:col-span-1 sm:col-span-2' : ''); ?>" style="transition-delay:<?php echo e($i * 60); ?>ms">
-                        <span class="w-12 h-12 rounded-2xl grid place-content-center <?php echo e($i === 4 ? 'bg-[#EF4135] text-white' : 'bg-primary-50 text-primary-600'); ?> text-lg"><i class="fas <?php echo e($s['icon']); ?>"></i></span>
-                        <h3 class="mt-5 text-xl font-bold text-ink"><?php echo e($s['title']); ?></h3>
-                        <?php if(!empty($s['fr'])): ?><p class="mt-1 text-sm font-semibold italic text-primary-600"><?php echo e($s['fr']); ?></p><?php endif; ?>
-                        <p class="mt-2 text-slate-600 leading-relaxed"><?php echo e($s['desc']); ?></p>
-                    </div>
+                        <div class="reveal card-glow bg-white rounded-3xl border border-slate-100 p-7 <?php echo e($i === 4 ? 'lg:col-span-1 sm:col-span-2' : ''); ?>"
+                            style="transition-delay:<?php echo e($i * 60); ?>ms">
+                            <span
+                                class="w-12 h-12 rounded-2xl grid place-content-center <?php echo e($i === 4 ? 'bg-[#EF4135] text-white' : 'bg-primary-50 text-primary-600'); ?> text-lg"><i
+                                    class="fas <?php echo e($s['icon']); ?>"></i></span>
+                            <h3 class="mt-5 text-xl font-bold text-ink"><?php echo e($s['title']); ?></h3>
+                            <?php if(!empty($s['fr'])): ?>
+                            <p class="mt-1 text-sm font-semibold italic text-primary-600"><?php echo e($s['fr']); ?></p><?php endif; ?>
+                            <p class="mt-2 text-slate-600 leading-relaxed"><?php echo e($s['desc']); ?></p>
+                        </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
 
                 <div class="mt-12 grid sm:grid-cols-3 gap-6 reveal">
                     <?php $__currentLoopData = $taglines; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
-                        <p class="text-ink font-bold text-base"><i class="fas fa-check-circle text-primary-600 mr-2"></i><?php echo e($t['title']); ?></p>
-                        <p class="mt-2 text-sm text-slate-600 leading-relaxed"><?php echo e($t['desc']); ?></p>
-                    </div>
+                        <div class="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                            <p class="text-ink font-bold text-base"><i
+                                    class="fas fa-check-circle text-primary-600 mr-2"></i><?php echo e($t['title']); ?></p>
+                            <p class="mt-2 text-sm text-slate-600 leading-relaxed"><?php echo e($t['desc']); ?></p>
+                        </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
             </div>
@@ -501,62 +617,82 @@
         <section id="<?php echo e($isFr ? 'tarifs' : 'pricing'); ?>" class="py-16 md:py-24 bg-white">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto reveal">
-                    <span class="eyebrow justify-center"><span class="tricolor"><i></i><i></i><i></i></span> <?php echo e($isFr ? 'Formules et tarifs' : 'Programs & pricing'); ?></span>
-                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink"><?php echo e($isFr ? 'Choisissez la formule qui suit votre emploi du temps' : 'Choose the format that fits your schedule'); ?></h2>
+                    <span class="eyebrow justify-center"><span class="tricolor"><i></i><i></i><i></i></span>
+                        <?php echo e($isFr ? 'Formules et tarifs' : 'Programs & pricing'); ?></span>
+                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink">
+                        <?php echo e($isFr ? 'Choisissez la formule qui suit votre emploi du temps' : 'Choose the format that fits your schedule'); ?>
+
+                    </h2>
                 </div>
 
                 <!-- Mobile swipe hint -->
                 <div class="lg:hidden flex justify-center mt-6 -mb-4">
-                    <dotlottie-player
-                        src="/images/Swiper-Gesture-Left.json"
-                        background="transparent"
-                        speed="1"
-                        style="width: 110px; height: 110px;"
-                        loop
-                        autoplay>
+                    <dotlottie-player src="/images/Swiper-Gesture-Left.json" background="transparent" speed="1"
+                        style="width: 110px; height: 110px;" loop autoplay>
                     </dotlottie-player>
                 </div>
 
-                <div class="mt-12 flex overflow-x-auto snap-x snap-mandatory gap-6 px-4 -mx-4 pb-4 sm:px-6 sm:-mx-6 lg:grid lg:grid-cols-3 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0 items-stretch no-scrollbar">
+                <div
+                    class="mt-12 flex overflow-x-auto snap-x snap-mandatory gap-6 px-4 -mx-4 pb-4 sm:px-6 sm:-mx-6 lg:grid lg:grid-cols-3 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0 items-stretch no-scrollbar">
                     <?php $__currentLoopData = $tiers; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $t): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="reveal relative flex flex-col rounded-4xl p-8 w-[85%] sm:w-[60%] lg:w-auto lg:min-w-0 snap-center shrink-0 <?php echo e($t['popular'] ? 'bg-[#002654] text-white shadow-lift lg:-mt-4 lg:mb-4' : 'bg-white text-ink border border-slate-100 shadow-card'); ?>" style="transition-delay:<?php echo e($i*70); ?>ms">
-                        <?php if(!empty($t['badge'])): ?>
-                            <span class="absolute -top-3 left-8 bg-[#EF4135] text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow"><?php echo e($t['badge']); ?></span>
-                        <?php endif; ?>
-                        <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl grid place-content-center <?php echo e($t['popular'] ? 'bg-white/15 text-white' : 'bg-primary-50 text-primary-600'); ?>"><i class="fas <?php echo e($t['icon']); ?>"></i></span>
-                            <h3 class="text-xl font-bold <?php echo e($t['popular'] ? 'text-white' : 'text-ink'); ?>"><?php echo e($t['name']); ?></h3>
-                        </div>
-                        <div class="mt-6 flex items-end gap-1">
-                            <span class="text-5xl font-semibold <?php echo e($t['popular'] ? 'text-white' : 'text-ink'); ?>" style="font-family:'Urbanist',sans-serif"><?php echo e(!empty($t['symbol_after']) ? $t['price'] . ' ' . $t['symbol'] : $t['symbol'] . $t['price']); ?></span>
-                            <span class="<?php echo e($t['popular'] ? 'text-slate-300' : 'text-slate-400'); ?> font-medium mb-2"><?php echo e($t['cadence']); ?></span>
-                        </div>
-                        <p class="mt-4 text-sm leading-relaxed <?php echo e($t['popular'] ? 'text-slate-300' : 'text-slate-600'); ?>"><?php echo e($t['blurb']); ?></p>
+                        <div class="reveal relative flex flex-col rounded-4xl p-8 w-[85%] sm:w-[60%] lg:w-auto lg:min-w-0 snap-center shrink-0 <?php echo e($t['popular'] ? 'bg-[#002654] text-white shadow-lift lg:-mt-4 lg:mb-4' : 'bg-white text-ink border border-slate-100 shadow-card'); ?>"
+                            style="transition-delay:<?php echo e($i * 70); ?>ms">
+                            <?php if(!empty($t['badge'])): ?>
+                                <span
+                                    class="absolute -top-3 left-8 bg-[#EF4135] text-white text-[11px] font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow"><?php echo e($t['badge']); ?></span>
+                            <?php endif; ?>
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="w-11 h-11 rounded-2xl grid place-content-center <?php echo e($t['popular'] ? 'bg-white/15 text-white' : 'bg-primary-50 text-primary-600'); ?>"><i
+                                        class="fas <?php echo e($t['icon']); ?>"></i></span>
+                                <h3 class="text-xl font-bold <?php echo e($t['popular'] ? 'text-white' : 'text-ink'); ?>">
+                                    <?php echo e($t['name']); ?>
 
-                        <ul class="mt-6 space-y-3 text-sm flex-1">
-                            <?php $__currentLoopData = $t['features']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $f): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <li class="flex items-start gap-3">
-                                <i class="fas fa-check mt-0.5 <?php echo e($t['popular'] ? 'text-[#EF4135]' : 'text-primary-600'); ?>"></i>
-                                <span class="<?php echo e($t['popular'] ? 'text-slate-200' : 'text-slate-600'); ?>"><?php echo e($f); ?></span>
-                            </li>
-                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                        </ul>
-
-                        <?php if($t['batch_full']): ?>
-                            <div class="mt-8 pt-4 flex flex-col gap-2">
-                                <p class="text-sm text-slate-500 font-normal"><?php echo e($t['batch_full_note']); ?></p>
-                                <a href="<?php echo e($t['batch_full_url']); ?>" class="flex items-center justify-between text-primary-600 hover:text-primary-700 font-semibold text-sm group transition-colors py-1">
-                                    <span><?php echo e($t['batch_full_link']); ?></span>
-                                    <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
-                                </a>
+                                </h3>
                             </div>
-                        <?php else: ?>
-                            <a href="<?php echo e($t['enroll_url'] ?? '/register'); ?>" class="btn btn-lg mt-8 w-full <?php echo e($t['popular'] ? 'btn-onnavy' : 'btn-primary'); ?>"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?></a>
-                        <?php endif; ?>
-                    </div>
+                            <div class="mt-6 flex items-end gap-1">
+                                <span class="text-5xl font-semibold <?php echo e($t['popular'] ? 'text-white' : 'text-ink'); ?>"
+                                    style="font-family:'Urbanist',sans-serif"><?php echo e(!empty($t['symbol_after']) ? $t['price'] . ' ' . $t['symbol'] : $t['symbol'] . $t['price']); ?></span>
+                                <span
+                                    class="<?php echo e($t['popular'] ? 'text-slate-300' : 'text-slate-400'); ?> font-medium mb-2"><?php echo e($t['cadence']); ?></span>
+                            </div>
+                            <p
+                                class="mt-4 text-sm leading-relaxed <?php echo e($t['popular'] ? 'text-slate-300' : 'text-slate-600'); ?>">
+                                <?php echo e($t['blurb']); ?>
+
+                            </p>
+
+                            <ul class="mt-6 space-y-3 text-sm flex-1">
+                                <?php $__currentLoopData = $t['features']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $f): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <li class="flex items-start gap-3">
+                                        <i
+                                            class="fas fa-check mt-0.5 <?php echo e($t['popular'] ? 'text-[#EF4135]' : 'text-primary-600'); ?>"></i>
+                                        <span class="<?php echo e($t['popular'] ? 'text-slate-200' : 'text-slate-600'); ?>"><?php echo e($f); ?></span>
+                                    </li>
+                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                            </ul>
+
+                            <?php if($t['batch_full']): ?>
+                                <div class="mt-8 pt-4 flex flex-col gap-2">
+                                    <p class="text-sm text-slate-500 font-normal"><?php echo e($t['batch_full_note']); ?></p>
+                                    <a href="<?php echo e($t['batch_full_url']); ?>"
+                                        class="flex items-center justify-between text-primary-600 hover:text-primary-700 font-semibold text-sm group transition-colors py-1">
+                                        <span><?php echo e($t['batch_full_link']); ?></span>
+                                        <i
+                                            class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                                    </a>
+                                </div>
+                            <?php else: ?>
+                                <a href="<?php echo e($t['enroll_url'] ?? '/register'); ?>"
+                                    class="btn btn-lg mt-8 w-full <?php echo e($t['popular'] ? 'btn-onnavy' : 'btn-primary'); ?>"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?></a>
+                            <?php endif; ?>
+                        </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
-                <p class="mt-8 text-center text-sm text-slate-600 max-w-2xl mx-auto"><?php echo e($isFr ? 'Toutes les formules incluent les cours en direct, un retour sur chaque devoir, l\'accès complet à l\'espace élève et la préparation à l\'examen civique.' : 'All plans include live teaching, feedback on every assignment, full student-portal access and civic-exam prep.'); ?></p>
+                <p class="mt-8 text-center text-sm text-slate-600 max-w-2xl mx-auto">
+                    <?php echo e($isFr ? 'Toutes les formules incluent les cours en direct, un retour sur chaque devoir, l\'accès complet à l\'espace élève et la préparation à l\'examen civique.' : 'All plans include live teaching, feedback on every assignment, full student-portal access and civic-exam prep.'); ?>
+
+                </p>
             </div>
         </section>
 
@@ -567,46 +703,61 @@
                     <div class="reveal order-2 lg:order-1">
                         <div class="grid grid-cols-2 gap-4">
                             <?php $__currentLoopData = $resourceCards; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $p): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <?php if($loop->last): ?>
-                            <div class="card-glow group bg-white rounded-2xl border border-slate-100 p-5 hover:border-primary-200 col-span-2 flex items-center gap-4" style="transition-delay:<?php echo e($i * 55); ?>ms">
-                                <span class="w-11 h-11 rounded-xl grid place-content-center text-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-primary-50 text-primary-600 shrink-0">
-                                    <i class="fas <?php echo e($p[0]); ?>"></i>
-                                </span>
-                                <div>
-                                    <p class="font-bold text-ink text-sm leading-snug"><?php echo e($p[1]); ?></p>
-                                    <p class="mt-0.5 text-xs text-slate-500 leading-snug"><?php echo e($p[2]); ?></p>
-                                </div>
-                            </div>
-                            <?php else: ?>
-                            <div class="card-glow group bg-white rounded-2xl border border-slate-100 p-5 hover:border-primary-200" style="transition-delay:<?php echo e($i * 55); ?>ms">
-                                <span class="w-11 h-11 rounded-xl grid place-content-center text-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 <?php echo e($i % 2 ? 'bg-accent-soft text-[#EF4135]' : 'bg-primary-50 text-primary-600'); ?>">
-                                    <i class="fas <?php echo e($p[0]); ?>"></i>
-                                </span>
-                                <p class="mt-3 font-bold text-ink text-sm leading-snug"><?php echo e($p[1]); ?></p>
-                                <p class="mt-1 text-xs text-slate-500 leading-snug"><?php echo e($p[2]); ?></p>
-                            </div>
-                            <?php endif; ?>
+                                <?php if($loop->last): ?>
+                                    <div class="card-glow group bg-white rounded-2xl border border-slate-100 p-5 hover:border-primary-200 col-span-2 flex items-center gap-4"
+                                        style="transition-delay:<?php echo e($i * 55); ?>ms">
+                                        <span
+                                            class="w-11 h-11 rounded-xl grid place-content-center text-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 bg-primary-50 text-primary-600 shrink-0">
+                                            <i class="fas <?php echo e($p[0]); ?>"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-ink text-sm leading-snug"><?php echo e($p[1]); ?></p>
+                                            <p class="mt-0.5 text-xs text-slate-500 leading-snug"><?php echo e($p[2]); ?></p>
+                                        </div>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="card-glow group bg-white rounded-2xl border border-slate-100 p-5 hover:border-primary-200"
+                                        style="transition-delay:<?php echo e($i * 55); ?>ms">
+                                        <span
+                                            class="w-11 h-11 rounded-xl grid place-content-center text-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 <?php echo e($i % 2 ? 'bg-accent-soft text-[#EF4135]' : 'bg-primary-50 text-primary-600'); ?>">
+                                            <i class="fas <?php echo e($p[0]); ?>"></i>
+                                        </span>
+                                        <p class="mt-3 font-bold text-ink text-sm leading-snug"><?php echo e($p[1]); ?></p>
+                                        <p class="mt-1 text-xs text-slate-500 leading-snug"><?php echo e($p[2]); ?></p>
+                                    </div>
+                                <?php endif; ?>
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                         </div>
                     </div>
                     <div class="reveal order-1 lg:order-2" style="transition-delay:.1s">
-                        <h2 class="text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink"><?php echo e($isFr ? 'Tout ce qu\'il vous faut entre 2 cours' : 'Everything you need between classes'); ?></h2>
+                        <h2 class="text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink">
+                            <?php echo e($isFr ? 'Tout ce qu\'il vous faut entre 2 cours' : 'Everything you need between classes'); ?>
+
+                        </h2>
                         <div class="mt-5 rounded-2xl border-l-4 border-primary-600 bg-primary-50/70 p-5 shadow-sm">
-                            <p class="text-lg text-slate-700 leading-relaxed"><?php echo e($isFr ? 'Votre apprentissage continue après le cours. Chaque élève a accès à toute la bibliothèque de ressources : notes de cours, exercices à vitesse native, banques d\'exercices et examens blancs.' : 'Your learning keeps going after class. Every student gets the full resource library: class notes, native-speed practice, practice banks and mock exams.'); ?></p>
+                            <p class="text-lg text-slate-700 leading-relaxed">
+                                <?php echo e($isFr ? 'Votre apprentissage continue après le cours. Chaque élève a accès à toute la bibliothèque de ressources : notes de cours, exercices à vitesse native, banques d\'exercices et examens blancs.' : 'Your learning keeps going after class. Every student gets the full resource library: class notes, native-speed practice, practice banks and mock exams.'); ?>
+
+                            </p>
                         </div>
                         <div class="mt-6 rounded-2xl bg-white border border-primary-100 p-5 flex gap-4">
-                            <span class="w-10 h-10 rounded-xl bg-accent-soft text-[#EF4135] grid place-content-center shrink-0"><i class="fas fa-star"></i></span>
+                            <span
+                                class="w-10 h-10 rounded-xl bg-accent-soft text-[#EF4135] grid place-content-center shrink-0"><i
+                                    class="fas fa-star"></i></span>
                             <?php if($isFr): ?>
-                            <p class="text-sm text-slate-600">
-                                    Après 6 mois d'inscription, vous recevez un accès gratuit à <strong class="text-ink">PrepMyFuture</strong> pour vous entraîner encore davantage.
-                            </p>
+                                <p class="text-sm text-slate-600">
+                                    Après 6 mois d'inscription, vous recevez un accès gratuit à <strong
+                                        class="text-ink">PrepMyFuture</strong> pour vous entraîner encore davantage.
+                                </p>
                             <?php else: ?>
-                            <p class="text-sm font-semibold text-ink">
+                                <p class="text-sm font-semibold text-ink">
                                     After 6 months of enrolment, you get free access to PrepMyFuture for even more practice.
-                            </p>
+                                </p>
                             <?php endif; ?>
                         </div>
-                        <a href="/register" class="btn btn-primary btn-lg mt-7"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?> <i class="fas fa-arrow-right text-xs"></i></a>
+                        <a href="/register"
+                            class="btn btn-primary btn-lg mt-7"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?> <i
+                                class="fas fa-arrow-right text-xs"></i></a>
                     </div>
                 </div>
             </div>
@@ -620,7 +771,8 @@
                     <div class="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-[#EF4135]/20 blur-3xl"></div>
                     <div class="relative grid md:grid-cols-2 gap-10 items-center">
                         <div>
-                            <span class="eyebrow text-[#8eb8e1]"><span class="tricolor"><i></i><i></i><i></i></span> <?php echo e($isFr ? 'Parrainage' : 'Referral offer'); ?></span>
+                            <span class="eyebrow text-[#8eb8e1]"><span class="tricolor"><i></i><i></i><i></i></span>
+                                <?php echo e($isFr ? 'Parrainage' : 'Referral offer'); ?></span>
                             <h2 class="mt-4 text-3xl md:text-5xl font-semibold leading-tight">
                                 <?php if($isFr): ?>
                                     50 € de remise chaque mois, pour vous <span class="text-[#EF4135]">et</span> votre ami
@@ -628,13 +780,28 @@
                                     €50 off every month — for you <span class="text-[#EF4135]">and</span> your friend
                                 <?php endif; ?>
                             </h2>
-                            <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-lg"><?php echo e($isFr ? 'Parrainez un ami : vous bénéficiez tous les 2 de 50 € de remise, chaque mois où vous êtes inscrits.' : 'Refer a friend and you both get €50 off, every month you\'re enrolled.'); ?></p>
-                            <a href="<?php echo e($isFr ? '/fr/contact/#parrainage' : '/en/contact/#referral'); ?>" class="btn btn-onnavy btn-lg mt-8"><?php echo e($isFr ? 'Contactez-nous pour parrainer' : 'Contact us to refer'); ?></a>
+                            <p class="mt-5 text-lg text-slate-300 leading-relaxed max-w-lg">
+                                <?php echo e($isFr ? 'Parrainez un ami : vous bénéficiez tous les 2 de 50 € de remise, chaque mois où vous êtes inscrits.' : 'Refer a friend and you both get €50 off, every month you\'re enrolled.'); ?>
+
+                            </p>
+                            <a href="<?php echo e($isFr ? '/fr/contact/#parrainage' : '/en/contact/#referral'); ?>"
+                                class="btn btn-onnavy btn-lg mt-8"><?php echo e($isFr ? 'Contactez-nous pour parrainer' : 'Contact us to refer'); ?></a>
                         </div>
-                        <div class="md:justify-self-end w-full max-w-sm bg-white/5 backdrop-blur-sm border border-white/10 rounded-4xl p-7">
-                            <p class="text-7xl font-semibold text-white" style="font-family:'Urbanist',sans-serif"><?php echo e($isFr ? '50 €' : '€50'); ?><span class="text-2xl text-slate-300 align-top"><?php echo e($isFr ? '/mois' : '/mo'); ?></span></p>
-                            <p class="mt-3 text-slate-300"><?php echo e($isFr ? 'La remise s\'applique aux 2 personnes, chaque mois d\'inscription.' : 'The discount applies to both of you, every month of enrolment.'); ?></p>
-                            <p class="mt-6 text-xs <?php echo e($isFr ? '' : 'italic'); ?> text-slate-400 border-t border-white/10 pt-4"><?php echo e($isFr ? 'Offre valable une fois par compte élève, non cumulable avec d\'autres offres.' : 'Valid once per student account, not combinable with other offers.'); ?></p>
+                        <div
+                            class="md:justify-self-end w-full max-w-sm bg-white/5 backdrop-blur-sm border border-white/10 rounded-4xl p-7">
+                            <p class="text-7xl font-semibold text-white" style="font-family:'Urbanist',sans-serif">
+                                <?php echo e($isFr ? '50 €' : '€50'); ?><span
+                                    class="text-2xl text-slate-300 align-top"><?php echo e($isFr ? '/mois' : '/mo'); ?></span>
+                            </p>
+                            <p class="mt-3 text-slate-300">
+                                <?php echo e($isFr ? 'La remise s\'applique aux 2 personnes, chaque mois d\'inscription.' : 'The discount applies to both of you, every month of enrolment.'); ?>
+
+                            </p>
+                            <p
+                                class="mt-6 text-xs <?php echo e($isFr ? '' : 'italic'); ?> text-slate-400 border-t border-white/10 pt-4">
+                                <?php echo e($isFr ? 'Offre valable une fois par compte élève, non cumulable avec d\'autres offres.' : 'Valid once per student account, not combinable with other offers.'); ?>
+
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -645,8 +812,12 @@
         <section class="py-16 md:py-24 bg-mist">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto reveal">
-                    <span class="eyebrow justify-center"><span class="tricolor"><i></i><i></i><i></i></span> <?php echo e($isFr ? 'Pour qui' : 'Who this is for'); ?></span>
-                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink"><?php echo e($isFr ? 'Fluence Française est faite pour vous si…' : 'Fluence Française is for you if…'); ?></h2>
+                    <span class="eyebrow justify-center"><span class="tricolor"><i></i><i></i><i></i></span>
+                        <?php echo e($isFr ? 'Pour qui' : 'Who this is for'); ?></span>
+                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink">
+                        <?php echo e($isFr ? 'Fluence Française est faite pour vous si…' : 'Fluence Française is for you if…'); ?>
+
+                    </h2>
                 </div>
                 <div class="mt-12 grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                     <?php
@@ -668,14 +839,17 @@
                         ];
                     ?>
                     <?php $__currentLoopData = $who; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $i => $w): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="reveal card-glow flex items-start gap-4 bg-white rounded-2xl border border-slate-100 p-5" style="transition-delay:<?php echo e($i*50); ?>ms">
-                        <span class="w-8 h-8 rounded-full bg-primary-600 text-white grid place-content-center text-sm font-bold shrink-0"><?php echo e($i+1); ?></span>
-                        <p class="text-ink font-medium leading-relaxed"><?php echo $w; ?></p>
-                    </div>
+                        <div class="reveal card-glow flex items-start gap-4 bg-white rounded-2xl border border-slate-100 p-5"
+                            style="transition-delay:<?php echo e($i * 50); ?>ms">
+                            <span
+                                class="w-8 h-8 rounded-full bg-primary-600 text-white grid place-content-center text-sm font-bold shrink-0"><?php echo e($i + 1); ?></span>
+                            <p class="text-ink font-medium leading-relaxed"><?php echo $w; ?></p>
+                        </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
                 <div class="mt-10 text-center reveal">
-                    <a href="/register" class="btn btn-primary btn-lg"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?> <i class="fas fa-arrow-right text-xs"></i></a>
+                    <a href="/register" class="btn btn-primary btn-lg"><?php echo e($isFr ? "S'inscrire" : 'Enroll now'); ?> <i
+                            class="fas fa-arrow-right text-xs"></i></a>
                 </div>
             </div>
         </section>
@@ -685,7 +859,10 @@
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
                 <div class="text-center mb-12 reveal">
                     <span class="eyebrow justify-center"><span class="tricolor"><i></i><i></i><i></i></span> FAQ</span>
-                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink"><?php echo e($isFr ? 'Vos questions, nos réponses' : 'Questions, answered'); ?></h2>
+                    <h2 class="mt-4 text-3xl md:text-[2.7rem] leading-tight font-semibold text-ink">
+                        <?php echo e($isFr ? 'Vos questions, nos réponses' : 'Questions, answered'); ?>
+
+                    </h2>
                 </div>
                 <?php
                     $faqItems = $isFr ? [
@@ -742,13 +919,14 @@
                 ?>
                 <div class="space-y-3 reveal">
                     <?php $__currentLoopData = $faqItems; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $q): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                    <div class="bg-mist rounded-2xl border border-slate-100 overflow-hidden">
-                        <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left gap-4">
-                            <span class="font-bold text-ink"><?php echo e($q[0]); ?></span>
-                            <i class="fas fa-plus text-primary-600 text-sm transition-transform duration-300 shrink-0"></i>
-                        </button>
-                        <div class="faq-content hidden px-6 pb-6 text-slate-600 leading-relaxed"><?php echo $q[1]; ?></div>
-                    </div>
+                        <div class="bg-mist rounded-2xl border border-slate-100 overflow-hidden">
+                            <button class="faq-toggle w-full px-6 py-5 flex justify-between items-center text-left gap-4">
+                                <span class="font-bold text-ink"><?php echo e($q[0]); ?></span>
+                                <i
+                                    class="fas fa-plus text-primary-600 text-sm transition-transform duration-300 shrink-0"></i>
+                            </button>
+                            <div class="faq-content hidden px-6 pb-6 text-slate-600 leading-relaxed"><?php echo $q[1]; ?></div>
+                        </div>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                 </div>
             </div>
@@ -787,5 +965,5 @@
         });
     </script>
 </body>
-</html>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/homepage.blade.php ENDPATH**/ ?>
+
+</html><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/homepage.blade.php ENDPATH**/ ?>
