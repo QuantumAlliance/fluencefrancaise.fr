@@ -28,6 +28,10 @@
 
     $linkClass = 'text-[#0055A4] font-semibold hover:underline';
 
+    // Retain the published date until the revised page is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
+
     $faqs = $isFr ? [
         [
             'q' => 'Le test fide est-il obligatoire pour le permis C ?',
@@ -146,7 +150,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.favicon')
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
@@ -154,7 +158,7 @@
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -174,6 +178,9 @@
                     "url": "https://fluencefrancaise.fr"
                 },
                 "courseMode": "online",
+                @unless($isFr)
+                "dateModified": "{{ $updatedIso }}",
+                @endunless
                 "inLanguage": "{{ $isFr ? 'fr' : 'en' }}"
             },
             {
@@ -212,6 +219,9 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.fide-test-en-styles')
+    @endunless
 </head>
 
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-[#0055A4] selection:text-white">
@@ -219,6 +229,10 @@
     <div class="min-h-screen flex flex-col justify-between">
         <div>
             @include('partials.header')
+
+            @unless($isFr)
+                @include('partials.fide-test-en')
+            @else
 
             <section
                 class="relative pt-28 sm:pt-36 md:pt-40 pb-16 md:pb-20 overflow-hidden bg-gradient-to-b from-[#f0f6ff]/70 via-white to-white">
@@ -853,6 +867,7 @@
                     </div>
                 </div>
             </section>
+            @endunless
         </div>
 
         @include('partials.footer')
