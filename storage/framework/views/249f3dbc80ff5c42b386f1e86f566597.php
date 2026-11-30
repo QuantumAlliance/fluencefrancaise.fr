@@ -28,6 +28,9 @@
     $fideSource = 'https://fide-service.ch';
     $richmondSource = 'https://www.richmondchambers.ch/post/swiss-c-permit-language-requirements-a2-b1';
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-30';
+    $updatedLabel = 'Updated 30 November 2026';
 
     $faqs = $isFr ? [
         ['q' => 'Quelle différence entre le permis B et le permis C ?', 'a' => 'Le permis B est une autorisation de séjour, liée à un but et renouvelée régulièrement. Le permis C est une autorisation d\'établissement, plus stable. Il demande aussi un niveau de langue plus élevé.'],
@@ -87,17 +90,22 @@
         ];
     }
 
+    $webPageSchema = [
+        '@type' => 'WebPage',
+        'name' => $title,
+        'description' => $metaDesc,
+        'url' => $canonicalUrl,
+        'inLanguage' => $isFr ? 'fr' : 'en',
+        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+    ];
+    if (!$isFr) {
+        $webPageSchema['dateModified'] = $updatedIso;
+    }
+
     $schema = [
         '@context' => 'https://schema.org',
         '@graph' => [
-            [
-                '@type' => 'WebPage',
-                'name' => $title,
-                'description' => $metaDesc,
-                'url' => $canonicalUrl,
-                'inLanguage' => $isFr ? 'fr' : 'en',
-                'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
-            ],
+            $webPageSchema,
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
@@ -119,29 +127,37 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php echo $__env->make('partials.favicon', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
-    <title><?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?></title>
+    <title><?php echo e($title); ?></title>
     <meta name="description" content="<?php echo e($metaDesc); ?>">
     <link rel="canonical" href="<?php echo e($canonicalUrl); ?>">
     <link rel="alternate" hreflang="fr" href="<?php echo e($frUrl); ?>">
     <link rel="alternate" hreflang="en" href="<?php echo e($enUrl); ?>">
     <link rel="alternate" hreflang="x-default" href="<?php echo e($enUrl); ?>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?>">
+    <meta property="og:title" content="<?php echo e($title); ?>">
     <meta property="og:description" content="<?php echo e($metaDesc); ?>">
     <meta property="og:url" content="<?php echo e($canonicalUrl); ?>">
     <meta property="og:site_name" content="<?php echo e($siteName); ?>">
 
-    <script
-        type="application/ld+json"><?php echo json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+    <script type="application/ld+json"><?php echo json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?></script>
 
     <?php echo $__env->make('partials.theme', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php if (! ($isFr)): ?>
+        <?php echo $__env->make('partials.c-permit-switzerland-en-styles', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php endif; ?>
+    <?php echo $__env->make('partials.custom-scripts-head', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 </head>
 
 <body class="antialiased bg-white text-slate-800 font-sans selection:bg-[#0055A4] selection:text-white">
+    <?php echo $__env->make('partials.custom-scripts-body', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
     <div class="landing-page min-h-screen flex flex-col justify-between">
         <div>
             <?php echo $__env->make('partials.header', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+
+            <?php if (! ($isFr)): ?>
+                <?php echo $__env->make('partials.c-permit-switzerland-en', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+            <?php else: ?>
 
             <!-- hero banner -->
             <section
@@ -681,6 +697,7 @@
                     </div>
                 </div>
             </section>
+            <?php endif; ?>
         </div>
 
         <?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

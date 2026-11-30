@@ -28,6 +28,9 @@
     $fideSource = 'https://fide-service.ch';
     $richmondSource = 'https://www.richmondchambers.ch/post/swiss-c-permit-language-requirements-a2-b1';
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-30';
+    $updatedLabel = 'Updated 30 November 2026';
 
     $faqs = $isFr ? [
         ['q' => 'Quelle différence entre le permis B et le permis C ?', 'a' => 'Le permis B est une autorisation de séjour, liée à un but et renouvelée régulièrement. Le permis C est une autorisation d\'établissement, plus stable. Il demande aussi un niveau de langue plus élevé.'],
@@ -87,17 +90,22 @@
         ];
     }
 
+    $webPageSchema = [
+        '@type' => 'WebPage',
+        'name' => $title,
+        'description' => $metaDesc,
+        'url' => $canonicalUrl,
+        'inLanguage' => $isFr ? 'fr' : 'en',
+        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+    ];
+    if (!$isFr) {
+        $webPageSchema['dateModified'] = $updatedIso;
+    }
+
     $schema = [
         '@context' => 'https://schema.org',
         '@graph' => [
-            [
-                '@type' => 'WebPage',
-                'name' => $title,
-                'description' => $metaDesc,
-                'url' => $canonicalUrl,
-                'inLanguage' => $isFr ? 'fr' : 'en',
-                'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
-            ],
+            $webPageSchema,
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
@@ -119,29 +127,37 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.favicon')
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
     <link rel="alternate" hreflang="en" href="{{ $enUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
 
-    <script
-        type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.c-permit-switzerland-en-styles')
+    @endunless
+    @include('partials.custom-scripts-head')
 </head>
 
 <body class="antialiased bg-white text-slate-800 font-sans selection:bg-[#0055A4] selection:text-white">
+    @include('partials.custom-scripts-body')
 
     <div class="landing-page min-h-screen flex flex-col justify-between">
         <div>
             @include('partials.header')
+
+            @unless($isFr)
+                @include('partials.c-permit-switzerland-en')
+            @else
 
             <!-- hero banner -->
             <section
@@ -644,6 +660,7 @@
                     </div>
                 </div>
             </section>
+            @endunless
         </div>
 
         @include('partials.footer')
