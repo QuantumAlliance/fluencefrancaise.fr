@@ -52,7 +52,7 @@
         line-height: 1.75;
     }
 
-    .service-page-spec .service-section p + p {
+    .service-page-spec .service-section p+p {
         margin-top: 1rem;
     }
 
@@ -221,5 +221,4 @@
             padding: .625rem .5rem;
         }
     }
-</style>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/online-french-classes-en-styles.blade.php ENDPATH**/ ?>
+</style><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/online-french-classes-en-styles.blade.php ENDPATH**/ ?>
