@@ -29,6 +29,10 @@
     $coursesUrl = $isFr ? '/fr/cours-de-francais-en-ligne' : '/our-courses';
 
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
+    $delfSource = 'https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a2';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-11';
+    $updatedLabel = 'Updated 11 November 2026';
 
     $faqs = $isFr ? [
         [
@@ -161,7 +165,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?></title>
+    <title><?php echo e($title); ?></title>
     <meta name="description" content="<?php echo e($metaDesc); ?>">
     <link rel="canonical" href="<?php echo e($canonicalUrl); ?>">
     <link rel="alternate" hreflang="fr" href="<?php echo e($frUrl); ?>">
@@ -169,7 +173,7 @@
     <link rel="alternate" hreflang="x-default" href="<?php echo e($enUrl); ?>">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?>">
+    <meta property="og:title" content="<?php echo e($title); ?>">
     <meta property="og:description" content="<?php echo e($metaDesc); ?>">
     <meta property="og:url" content="<?php echo e($canonicalUrl); ?>">
     <meta property="og:site_name" content="<?php echo e($siteName); ?>">
@@ -188,6 +192,9 @@
                     "url": "https://fluencefrancaise.fr"
                 },
                 "courseMode": "online",
+                <?php if (! ($isFr)): ?>
+                "dateModified": "<?php echo e($updatedIso); ?>",
+                <?php endif; ?>
                 "url": "<?php echo e($canonicalUrl); ?>"
             },
             {
@@ -219,10 +226,11 @@
                     <?php $__currentLoopData = $faqs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $faq): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                         {
                             "@type": "Question",
-                            "name": "<?php echo e($faq['q']); ?>",
+                            "name": <?php echo json_encode($faq['q'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "<?php echo e(trim(preg_replace('/\s+/', ' ', strip_tags($faq['a'])))); ?>"
+                                "text": <?php echo json_encode(trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
+
                             }
                         }<?php if(!$loop->last): ?>,<?php endif; ?>
                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
@@ -234,6 +242,9 @@
 
     <?php echo $__env->make('partials.favicon', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
     <?php echo $__env->make('partials.theme', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php if (! ($isFr)): ?>
+        <?php echo $__env->make('partials.delf-a2-en-styles', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php endif; ?>
     <?php echo $__env->make('partials.custom-scripts-head', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 </head>
 
@@ -243,6 +254,9 @@
     <div class="landing-page min-h-screen flex flex-col">
         <?php echo $__env->make('partials.header', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
+        <?php if (! ($isFr)): ?>
+            <?php echo $__env->make('partials.delf-a2-en', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+        <?php else: ?>
         <main class="flex-grow">
             <!-- ============ HERO ============ -->
             <section class="relative overflow-hidden bg-white pt-28 sm:pt-36 md:pt-40 pb-14 sm:pb-16">
@@ -703,6 +717,7 @@
                 </div>
             </div>
         </main>
+        <?php endif; ?>
 
         <?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
     </div>

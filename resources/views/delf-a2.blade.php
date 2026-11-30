@@ -29,6 +29,10 @@
     $coursesUrl = $isFr ? '/fr/cours-de-francais-en-ligne' : '/our-courses';
 
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
+    $delfSource = 'https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a2';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-11';
+    $updatedLabel = 'Updated 11 November 2026';
 
     $faqs = $isFr ? [
         [
@@ -161,7 +165,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
@@ -169,7 +173,7 @@
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -188,6 +192,9 @@
                     "url": "https://fluencefrancaise.fr"
                 },
                 "courseMode": "online",
+                @unless($isFr)
+                "dateModified": "{{ $updatedIso }}",
+                @endunless
                 "url": "{{ $canonicalUrl }}"
             },
             {
@@ -219,10 +226,10 @@
                     @foreach($faqs as $faq)
                         {
                             "@type": "Question",
-                            "name": "{{ $faq['q'] }}",
+                            "name": {!! json_encode($faq['q'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!},
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "{{ trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))) }}"
+                                "text": {!! json_encode(trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
                             }
                         }@if(!$loop->last),@endif
                     @endforeach
@@ -234,6 +241,9 @@
 
     @include('partials.favicon')
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.delf-a2-en-styles')
+    @endunless
     @include('partials.custom-scripts-head')
 </head>
 
@@ -243,6 +253,9 @@
     <div class="landing-page min-h-screen flex flex-col">
         @include('partials.header')
 
+        @unless($isFr)
+            @include('partials.delf-a2-en')
+        @else
         <main class="flex-grow">
             <!-- ============ HERO ============ -->
             <section class="relative overflow-hidden bg-white pt-28 sm:pt-36 md:pt-40 pb-14 sm:pb-16">
@@ -678,6 +691,7 @@
                 </div>
             </div>
         </main>
+        @endunless
 
         @include('partials.footer')
     </div>
