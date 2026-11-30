@@ -545,64 +545,62 @@
                             <a href="{{ $isFr ? '#tarifs' : '#pricing' }}"
                                 class="btn btn-ghost btn-lg">{{ $isFr ? 'Voir les tarifs' : 'See pricing' }}</a>
                         </div>
-                        @if($showReviews)
-                            {{-- Review badge: rating, review count and platform, under the hero buttons --}}
-                            <div class="mt-7 flex justify-center">
-                                <{{ $reviewsUrl ? 'a' : 'div' }}
-                                    @if($reviewsUrl) href="{{ $reviewsUrl }}" target="_blank" rel="noopener noreferrer"
-                                    @endif
-                                    class="review-badge group transition-all duration-300 inline-flex flex-wrap items-center
+                        {{-- Review badge: rating, review count and platform, under the hero buttons --}}
+                        {{-- @if($showReviews)
+                        <div class="mt-7 flex justify-center">
+                            <{{ $reviewsUrl ? 'a' : 'div' }} @if($reviewsUrl) href="{{ $reviewsUrl }}" target="_blank"
+                                rel="noopener noreferrer" @endif
+                                class="review-badge group transition-all duration-300 inline-flex flex-wrap items-center
                                     justify-center gap-x-3 gap-y-1 rounded-2xl sm:rounded-full bg-white/80 backdrop-blur-md
                                     border border-white px-4 sm:px-5 py-2 shadow-soft ring-1 ring-[#16213E]/5 {{ $reviewsUrl ? 'hover:-translate-y-0.5 hover:shadow-card hover:bg-white' : '' }}">
-                                    <span class="sr-only">{{ $reviewsSrText }}</span>
-                                    <span class="inline-flex items-center gap-2" aria-hidden="true">
-                                        <span class="inline-flex items-center gap-0.5 text-[13px] text-[#FBBC04]">
-                                            @for($s = 1; $s <= 5; $s++)
-                                                @if($s <= $reviewsFullStars)
-                                                    <i class="fas fa-star"></i>
-                                                @elseif($s === $reviewsFullStars + 1 && $reviewsHalfStar)
-                                                    <i class="fas fa-star-half-stroke"></i>
-                                                @else
-                                                    <i class="far fa-star"></i>
-                                                @endif
+                                <span class="sr-only">{{ $reviewsSrText }}</span>
+                                <span class="inline-flex items-center gap-2" aria-hidden="true">
+                                    <span class="inline-flex items-center gap-0.5 text-[13px] text-[#FBBC04]">
+                                        @for($s = 1; $s <= 5; $s++) @if($s <=$reviewsFullStars) <i class="fas fa-star">
+                                            </i>
+                                            @elseif($s === $reviewsFullStars + 1 && $reviewsHalfStar)
+                                            <i class="fas fa-star-half-stroke"></i>
+                                            @else
+                                            <i class="far fa-star"></i>
+                                            @endif
                                             @endfor
-                                        </span>
-                                        <span
-                                            class="font-display text-[15px] font-bold leading-none text-ink">{{ $reviewsRatingText }}</span>
                                     </span>
-                                    <span class="hidden sm:block h-4 w-px bg-slate-200" aria-hidden="true"></span>
-                                    <span
-                                        class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-slate-600"
-                                        aria-hidden="true">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 48 48" focusable="false">
-                                            <path fill="#FFC107"
-                                                d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" />
-                                            <path fill="#FF3D00"
-                                                d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-                                            <path fill="#4CAF50"
-                                                d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-                                            <path fill="#1976D2"
-                                                d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
-                                        </svg>
-                                        <span class="whitespace-nowrap">{{ $reviewsLabel }}</span>
-                                    </span>
-                                    @if($reviewsSource || $reviewsUrl)
-                                        <span class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm"
-                                            aria-hidden="true">
-                                            @if($reviewsSource)
-                                                <span class="hidden sm:inline -ml-1.5 text-slate-400">·</span>
-                                                <span
-                                                    class="font-semibold text-[#002654] whitespace-nowrap">{{ $reviewsSource }}</span>
-                                            @endif
-                                            @if($reviewsUrl)
-                                                <i
-                                                    class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-primary-600"></i>
-                                            @endif
-                                        </span>
+                                    <span class="font-display text-[15px] font-bold leading-none text-ink">{{
+                                        $reviewsRatingText }}</span>
+                                </span>
+                                <span class="hidden sm:block h-4 w-px bg-slate-200" aria-hidden="true"></span>
+                                <span
+                                    class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-medium text-slate-600"
+                                    aria-hidden="true">
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 48 48" focusable="false">
+                                        <path fill="#FFC107"
+                                            d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" />
+                                        <path fill="#FF3D00"
+                                            d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                                        <path fill="#4CAF50"
+                                            d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+                                        <path fill="#1976D2"
+                                            d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
+                                    </svg>
+                                    <span class="whitespace-nowrap">{{ $reviewsLabel }}</span>
+                                </span>
+                                @if($reviewsSource || $reviewsUrl)
+                                <span class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm"
+                                    aria-hidden="true">
+                                    @if($reviewsSource)
+                                    <span class="hidden sm:inline -ml-1.5 text-slate-400">·</span>
+                                    <span class="font-semibold text-[#002654] whitespace-nowrap">{{ $reviewsSource
+                                        }}</span>
                                     @endif
-                                </{{ $reviewsUrl ? 'a' : 'div' }}>
-                            </div>
-                        @endif
+                                    @if($reviewsUrl)
+                                    <i
+                                        class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-primary-600"></i>
+                                    @endif
+                                </span>
+                                @endif
+                            </{{ $reviewsUrl ? 'a' : 'div' }}>
+                        </div>
+                        @endif --}}
                         <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-slate-600">
                             <span class="inline-flex items-center gap-2"><i
                                     class="fas fa-user-group text-primary-600"></i>
