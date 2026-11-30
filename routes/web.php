@@ -101,10 +101,8 @@ Route::get('/', function () {
 // Why French page (301 redirect to Online French Classes)
 Route::redirect('/why-french', '/en/online-french-classes/', 301);
 
-// TEF/TCF page (static)
-Route::get('/tef-tcf', function () {
-    return view('tef-tcf');
-});
+// TEF/TCF page (301 redirect to TCF vs TEF vs DELF)
+Route::redirect('/tef-tcf', '/en/tcf-vs-tef-vs-delf/', 301);
 
 // About Us page (static)
 Route::get('/about-us', function () {
