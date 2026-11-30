@@ -25,8 +25,13 @@
     $delfUrl = $isFr ? '/fr/delf/' : '/en/delf/';
     $contactUrl = $isFr ? '/fr/contact/' : '/en/contact/';
     $referralUrl = $isFr ? '/fr/contact/#parrainage' : '/en/contact/#referral';
-    $spCards = 'https://www.service-public.fr/particuliers/vosdroits/N110';
-    $spCitizenship = 'https://www.service-public.fr/particuliers/vosdroits/F2213';
+    $spDomain = $isFr ? 'https://www.service-public.fr' : 'https://www.service-public.gouv.fr';
+    $spCards = $spDomain . '/particuliers/vosdroits/N110';
+    $spCitizenship = $spDomain . '/particuliers/vosdroits/F2213';
+
+    // Keep the existing publication date until the updated page is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $faqs = $isFr ? [
         ['q' => 'Combien de questions compte l\'examen civique ?', 'a' => '40 questions à choix multiple : 28 questions de connaissances et 12 mises en situation. Vous avez 45 minutes au maximum.'],
@@ -71,9 +76,9 @@
         'une première demande de carte de résident concernée par les règles de 2026 ;',
         'une demande de naturalisation par décret.',
     ] : [
-        'a first carte de séjour pluriannuelle (multi-year residence permit) covered by the 2026 rules',
-        'a first carte de résident (10-year resident card) covered by the 2026 rules',
-        'French citizenship by decree (naturalisation)',
+        'a first carte de séjour pluriannuelle (multi-year residence permit) covered by the 2026 rules;',
+        'a first carte de résident (10-year resident card) covered by the 2026 rules;',
+        'French citizenship by decree (naturalisation).',
     ];
 
     $themes = $isFr ? [
@@ -83,11 +88,11 @@
         ['04', 'Système institutionnel et politique', 'Président, Parlement, élections, collectivités.'],
         ['05', 'Vivre dans la société française', 'Santé, emploi, logement, numéros d\'urgence.'],
     ] : [
-        ['01', 'Principles and values of the Republic', 'Motto, symbols, laïcité (secularism).'],
-        ['02', 'Rights and duties', 'Gender equality, non-discrimination, taxes, school.'],
-        ['03', 'History, geography and culture', 'Key dates, territories, heritage.'],
-        ['04', 'Institutions and politics', 'President, Parliament, elections, local government.'],
-        ['05', 'Living in French society', 'Health, work, housing, emergency numbers.'],
+        ['01', 'Principles and values of the Republic', 'motto, symbols, laïcité (secularism).'],
+        ['02', 'Rights and duties', 'gender equality, non-discrimination, taxes, school.'],
+        ['03', 'History, geography and culture', 'key dates, territories, heritage.'],
+        ['04', 'Institutions and politics', 'president, Parliament, elections, local government.'],
+        ['05', 'Living in French society', 'health, work, housing, emergency numbers.'],
     ];
 
     $plan = $isFr ? [
@@ -125,18 +130,56 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
     <link rel="alternate" hreflang="en" href="{{ $enUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
 
+    @unless($isFr)
+        @php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'WebPage',
+                        'name' => $title,
+                        'description' => $metaDesc,
+                        'url' => $canonicalUrl,
+                        'inLanguage' => 'en',
+                        'dateModified' => $updatedIso,
+                        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en/'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'France', 'item' => 'https://fluencefrancaise.fr/en/'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => 'Civic exam', 'item' => $canonicalUrl],
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        'mainEntity' => array_map(fn ($faq) => [
+                            '@type' => 'Question',
+                            'name' => $faq['q'],
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))),
+                            ],
+                        ], $faqs),
+                    ],
+                ],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @else
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -172,9 +215,13 @@
         ]
     }
     </script>
+    @endunless
 
     @include('partials.favicon')
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.french-civic-exam-en-styles')
+    @endunless
     @include('partials.custom-scripts-head')
 </head>
 
@@ -184,6 +231,9 @@
     <div class="landing-page min-h-screen flex flex-col">
         @include('partials.header')
 
+        @unless($isFr)
+            @include('partials.french-civic-exam-en')
+        @else
         <main class="flex-grow">
             <section class="relative overflow-hidden bg-white pt-28 sm:pt-36 md:pt-40 pb-12 border-b border-slate-100">
                 <div class="hero-aurora"></div>
@@ -604,6 +654,7 @@
                 </div>
             </div>
         </main>
+        @endunless
         @include('partials.footer')
     </div>
 </body>
