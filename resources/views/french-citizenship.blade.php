@@ -28,6 +28,9 @@
     $spNaturalisation = 'https://www.service-public.fr/particuliers/vosdroits/F2213';
     $spMarriage = 'https://www.service-public.fr/particuliers/vosdroits/F2726';
     $spLevel = 'https://www.service-public.fr/particuliers/vosdroits/F11926';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $faqs = $isFr ? [
         [
@@ -156,18 +159,68 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
     <link rel="alternate" hreflang="en" href="{{ $enUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
 
+    @unless($isFr)
+        @php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'Article',
+                        'headline' => $title,
+                        'description' => $metaDesc,
+                        'dateModified' => $updatedIso,
+                        'author' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                        'mainEntityOfPage' => $canonicalUrl,
+                        'inLanguage' => 'en',
+                    ],
+                    [
+                        '@type' => 'HowTo',
+                        'name' => 'French naturalisation in 7 steps',
+                        'step' => array_map(fn($step, $index) => [
+                            '@type' => 'HowToStep',
+                            'position' => $index + 1,
+                            'name' => $step[0],
+                            'text' => trim(preg_replace('/\s+/', ' ', $step[1])),
+                        ], $steps, array_keys($steps)),
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Guides', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => 'French citizenship', 'item' => $canonicalUrl],
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        'mainEntity' => array_map(fn($faq) => [
+                            '@type' => 'Question',
+                            'name' => $faq['q'],
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))),
+                            ],
+                        ], $faqs),
+                    ],
+                ],
+            ];
+        @endphp
+        <script
+            type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @else
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -217,9 +270,13 @@
         ]
     }
     </script>
+    @endunless
 
     @include('partials.favicon')
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.french-citizenship-en-styles')
+    @endunless
     @include('partials.custom-scripts-head')
 </head>
 
@@ -229,6 +286,9 @@
     <div class="landing-page min-h-screen flex flex-col">
         @include('partials.header')
 
+        @unless($isFr)
+            @include('partials.french-citizenship-en')
+        @else
         <main class="flex-grow">
             <section class="relative overflow-hidden bg-white pt-28 sm:pt-36 md:pt-40 pb-12 border-b border-slate-100">
                 <div class="hero-aurora"></div>
@@ -704,6 +764,7 @@
                 </div>
             </div>
         </main>
+        @endunless
 
         @include('partials.footer')
     </div>

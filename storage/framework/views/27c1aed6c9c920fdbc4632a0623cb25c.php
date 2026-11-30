@@ -28,6 +28,9 @@
     $spNaturalisation = 'https://www.service-public.fr/particuliers/vosdroits/F2213';
     $spMarriage = 'https://www.service-public.fr/particuliers/vosdroits/F2726';
     $spLevel = 'https://www.service-public.fr/particuliers/vosdroits/F11926';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $faqs = $isFr ? [
         [
@@ -156,18 +159,68 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?></title>
+    <title><?php echo e($title); ?></title>
     <meta name="description" content="<?php echo e($metaDesc); ?>">
     <link rel="canonical" href="<?php echo e($canonicalUrl); ?>">
     <link rel="alternate" hreflang="fr" href="<?php echo e($frUrl); ?>">
     <link rel="alternate" hreflang="en" href="<?php echo e($enUrl); ?>">
     <link rel="alternate" hreflang="x-default" href="<?php echo e($enUrl); ?>">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="<?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?>">
+    <meta property="og:title" content="<?php echo e($title); ?>">
     <meta property="og:description" content="<?php echo e($metaDesc); ?>">
     <meta property="og:url" content="<?php echo e($canonicalUrl); ?>">
     <meta property="og:site_name" content="<?php echo e($siteName); ?>">
 
+    <?php if (! ($isFr)): ?>
+        <?php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'Article',
+                        'headline' => $title,
+                        'description' => $metaDesc,
+                        'dateModified' => $updatedIso,
+                        'author' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                        'mainEntityOfPage' => $canonicalUrl,
+                        'inLanguage' => 'en',
+                    ],
+                    [
+                        '@type' => 'HowTo',
+                        'name' => 'French naturalisation in 7 steps',
+                        'step' => array_map(fn($step, $index) => [
+                            '@type' => 'HowToStep',
+                            'position' => $index + 1,
+                            'name' => $step[0],
+                            'text' => trim(preg_replace('/\s+/', ' ', $step[1])),
+                        ], $steps, array_keys($steps)),
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Guides', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => 'French citizenship', 'item' => $canonicalUrl],
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        'mainEntity' => array_map(fn($faq) => [
+                            '@type' => 'Question',
+                            'name' => $faq['q'],
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))),
+                            ],
+                        ], $faqs),
+                    ],
+                ],
+            ];
+        ?>
+        <script
+            type="application/ld+json"><?php echo json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
+    <?php else: ?>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -217,9 +270,13 @@
         ]
     }
     </script>
+    <?php endif; ?>
 
     <?php echo $__env->make('partials.favicon', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
     <?php echo $__env->make('partials.theme', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php if (! ($isFr)): ?>
+        <?php echo $__env->make('partials.french-citizenship-en-styles', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php endif; ?>
     <?php echo $__env->make('partials.custom-scripts-head', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 </head>
 
@@ -229,6 +286,9 @@
     <div class="landing-page min-h-screen flex flex-col">
         <?php echo $__env->make('partials.header', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
+        <?php if (! ($isFr)): ?>
+            <?php echo $__env->make('partials.french-citizenship-en', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+        <?php else: ?>
         <main class="flex-grow">
             <section class="relative overflow-hidden bg-white pt-28 sm:pt-36 md:pt-40 pb-12 border-b border-slate-100">
                 <div class="hero-aurora"></div>
@@ -747,6 +807,7 @@
                 </div>
             </div>
         </main>
+        <?php endif; ?>
 
         <?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
     </div>
