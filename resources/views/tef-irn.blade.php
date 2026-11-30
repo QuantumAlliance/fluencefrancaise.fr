@@ -26,6 +26,11 @@
     $delfB2Url = $isFr ? '/fr/delf-b2/' : '/en/delf-b2/';
     $linkClass = 'text-[#0055A4] font-semibold hover:underline';
 
+    $tefSource = 'https://www.lefrancaisdesaffaires.fr/tests-diplomes/test-evaluation-francais-tef/tef-irn/';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
+
     // FAQ Data
     $faqs = $isFr ? [
         [
@@ -92,7 +97,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
@@ -101,7 +106,7 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -120,6 +125,9 @@
                     "name": "{{ $siteName }}",
                     "url": "https://fluencefrancaise.fr"
                 },
+                @unless($isFr)
+                "dateModified": "{{ $updatedIso }}",
+                @endunless
                 "courseMode": "online"
             },
             {
@@ -212,6 +220,9 @@
 
     <!-- Shared tricolor theme (fonts, tailwind config, components, aurora) -->
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.tef-irn-en-styles')
+    @endunless
 
     @include('partials.custom-scripts-head')
 </head>
@@ -224,6 +235,9 @@
         @include('partials.header')
 
         <!-- MAIN PAGE CONTENT -->
+        @unless($isFr)
+            @include('partials.tef-irn-en')
+        @else
         <main class="flex-grow">
             <!-- hero -->
             <section
@@ -1238,6 +1252,7 @@
                 </div>
             </section>
         </main>
+        @endunless
 
         <!-- FOOTER: Standard Unified Component -->
         @include('partials.footer')
