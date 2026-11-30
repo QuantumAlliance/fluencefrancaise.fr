@@ -28,6 +28,9 @@
     $genevaSource = 'https://www.ge.ch/devenir-suisse';
     $richmondSource = 'https://www.richmondchambers.ch/swiss-settlement-citizenship/swiss-citizenship-by-naturalisation';
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $faqs = $isFr ? [
         ['q' => 'Combien d\'années faut-il pour demander la nationalité suisse ?', 'a' => 'Au moins 10 ans de séjour en Suisse, dont 3 dans les 5 ans avant la demande. Les années passées en Suisse entre 8 et 18 ans comptent double, mais vous devez y avoir réellement vécu au moins 6 ans. Le canton fixe en plus une durée minimale chez lui.'],
@@ -40,7 +43,7 @@
         ['q' => 'Do you need a C permit for Swiss citizenship?', 'a' => 'For ordinary naturalisation, yes. The C permit is required and must stay valid throughout the procedure. Facilitated naturalisation does not necessarily require a C permit.'],
         ['q' => 'Is the fide test compulsory?', 'a' => 'You have to prove your level. The fide test is one way to do it. A DELF or DALF, your mother tongue or your schooling may also be accepted.'],
         ['q' => 'What\'s the easiest canton to get Swiss citizenship?', 'a' => 'There\'s no official ranking. Cantons differ on local residence periods, language level and the format of the knowledge check. What matters is the rules of the canton you live in.'],
-        ['q' => 'Is A2 speaking enough?', 'a' => 'No. The federal minimum is B1 spoken. A2 spoken is the level for an ordinary <a href="' . $cPermitUrl . '" class="font-semibold text-[#0055A4] hover:underline">C permit</a>, not for citizenship.'],
+        ['q' => 'Is A2 speaking enough?', 'a' => 'No. The federal minimum is B1 spoken. A2 spoken is the level for an <a href="/en/c-permit-switzerland/" class="font-semibold text-[#0055A4] hover:underline">ordinary C permit</a>, not for citizenship.'],
     ];
 
     $requirements = $isFr ? [
@@ -82,17 +85,22 @@
             ],
         ];
     }
+    $webPageSchema = [
+        '@type' => 'WebPage',
+        'name' => $title,
+        'description' => $metaDesc,
+        'url' => $canonicalUrl,
+        'inLanguage' => $isFr ? 'fr' : 'en',
+        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+    ];
+    if (!$isFr) {
+        $webPageSchema['dateModified'] = $updatedIso;
+    }
+
     $schema = [
         '@context' => 'https://schema.org',
         '@graph' => [
-            [
-                '@type' => 'WebPage',
-                'name' => $title,
-                'description' => $metaDesc,
-                'url' => $canonicalUrl,
-                'inLanguage' => $isFr ? 'fr' : 'en',
-                'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
-            ],
+            $webPageSchema,
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
@@ -111,7 +119,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.favicon')
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
@@ -120,13 +128,12 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
 
-    <script
-        type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,13 +147,22 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.swiss-citizenship-en-styles')
+    @endunless
+    @include('partials.custom-scripts-head')
 </head>
 
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-[#0055A4] selection:text-white">
+    @include('partials.custom-scripts-body')
 
     <div class="min-h-screen flex flex-col justify-between">
         <div>
             @include('partials.header')
+
+            @unless($isFr)
+                @include('partials.swiss-citizenship-en')
+            @else
 
             <!-- hero banner -->
             <section
@@ -559,9 +575,11 @@
                     </div>
                 </div>
             </section>
-
-            @include('partials.footer')
+            @endunless
         </div>
+
+        @include('partials.footer')
+    </div>
 
 </body>
 
