@@ -98,10 +98,8 @@ Route::get('/', function () {
     return view('homepage', compact('settings', 'classTypes'));
 });
 
-// Why French page (static)
-Route::get('/why-french', function () {
-    return view('why-french');
-});
+// Why French page (301 redirect to Online French Classes)
+Route::redirect('/why-french', '/en/online-french-classes/', 301);
 
 // TEF/TCF page (static)
 Route::get('/tef-tcf', function () {
@@ -113,10 +111,8 @@ Route::get('/about-us', function () {
     return view('about-us');
 });
 
-// Our Courses page (static)
-Route::get('/our-courses', function () {
-    return view('our-courses');
-});
+// Our Courses page (301 redirect to Online French Classes)
+Route::redirect('/our-courses', '/en/online-french-classes/', 301);
 
 // Contact Us page (static)
 Route::get('/contact-us', function () {

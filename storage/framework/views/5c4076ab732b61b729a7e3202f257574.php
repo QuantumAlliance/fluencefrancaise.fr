@@ -170,40 +170,40 @@
             type="application/ld+json"><?php echo json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
     <?php else: ?>
         <script type="application/ld+json">
-                        {
-                            "@context": "https://schema.org",
-                            "@graph": [
-                                {
-                                    "@type": "WebPage",
-                                    "name": "<?php echo e($title); ?>",
-                                    "description": "<?php echo e($metaDesc); ?>",
-                                    "url": "<?php echo e($canonicalUrl); ?>",
-                                    "inLanguage": "<?php echo e($isFr ? 'fr' : 'en'); ?>",
-                                    "publisher": { "@type": "Organization", "name": "<?php echo e($siteName); ?>", "url": "https://fluencefrancaise.fr" }
-                                },
-                                {
-                                    "@type": "BreadcrumbList",
-                                    "itemListElement": [
-                                        { "@type": "ListItem", "position": 1, "name": "<?php echo e($isFr ? 'Accueil' : 'Home'); ?>", "item": "<?php echo e($isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en'); ?>" },
-                                        { "@type": "ListItem", "position": 2, "name": "France", "item": "<?php echo e($isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en'); ?>" },
-                                        { "@type": "ListItem", "position": 3, "name": "<?php echo e($isFr ? 'Titre de séjour' : 'Residence permits'); ?>", "item": "<?php echo e($canonicalUrl); ?>" }
-                                    ]
-                                },
-                                {
-                                    "@type": "FAQPage",
-                                    "mainEntity": [
-                                        <?php $__currentLoopData = $faqs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $faq): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    {
+                                        "@context": "https://schema.org",
+                                        "@graph": [
                                             {
-                                                "@type": "Question",
-                                                "name": "<?php echo e($faq['q']); ?>",
-                                                "acceptedAnswer": { "@type": "Answer", "text": "<?php echo e(trim(preg_replace('/\s+/', ' ', strip_tags($faq['a'])))); ?>" }
-                                            }<?php if(!$loop->last): ?>,<?php endif; ?>
-                                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                                    ]
-                                }
-                            ]
-                        }
-                        </script>
+                                                "@type": "WebPage",
+                                                "name": "<?php echo e($title); ?>",
+                                                "description": "<?php echo e($metaDesc); ?>",
+                                                "url": "<?php echo e($canonicalUrl); ?>",
+                                                "inLanguage": "<?php echo e($isFr ? 'fr' : 'en'); ?>",
+                                                "publisher": { "@type": "Organization", "name": "<?php echo e($siteName); ?>", "url": "https://fluencefrancaise.fr" }
+                                            },
+                                            {
+                                                "@type": "BreadcrumbList",
+                                                "itemListElement": [
+                                                    { "@type": "ListItem", "position": 1, "name": "<?php echo e($isFr ? 'Accueil' : 'Home'); ?>", "item": "<?php echo e($isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en'); ?>" },
+                                                    { "@type": "ListItem", "position": 2, "name": "France", "item": "<?php echo e($isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en'); ?>" },
+                                                    { "@type": "ListItem", "position": 3, "name": "<?php echo e($isFr ? 'Titre de séjour' : 'Residence permits'); ?>", "item": "<?php echo e($canonicalUrl); ?>" }
+                                                ]
+                                            },
+                                            {
+                                                "@type": "FAQPage",
+                                                "mainEntity": [
+                                                    <?php $__currentLoopData = $faqs; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $faq): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                                        {
+                                                            "@type": "Question",
+                                                            "name": "<?php echo e($faq['q']); ?>",
+                                                            "acceptedAnswer": { "@type": "Answer", "text": "<?php echo e(trim(preg_replace('/\s+/', ' ', strip_tags($faq['a'])))); ?>" }
+                                                        }<?php if(!$loop->last): ?>,<?php endif; ?>
+                                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                    </script>
     <?php endif; ?>
 
     <?php echo $__env->make('partials.theme', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

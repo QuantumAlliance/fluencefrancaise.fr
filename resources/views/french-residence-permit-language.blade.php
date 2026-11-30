@@ -170,40 +170,40 @@
             type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @else
         <script type="application/ld+json">
-                        {
-                            "@context": "https://schema.org",
-                            "@graph": [
-                                {
-                                    "@type": "WebPage",
-                                    "name": "{{ $title }}",
-                                    "description": "{{ $metaDesc }}",
-                                    "url": "{{ $canonicalUrl }}",
-                                    "inLanguage": "{{ $isFr ? 'fr' : 'en' }}",
-                                    "publisher": { "@type": "Organization", "name": "{{ $siteName }}", "url": "https://fluencefrancaise.fr" }
-                                },
-                                {
-                                    "@type": "BreadcrumbList",
-                                    "itemListElement": [
-                                        { "@type": "ListItem", "position": 1, "name": "{{ $isFr ? 'Accueil' : 'Home' }}", "item": "{{ $isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en' }}" },
-                                        { "@type": "ListItem", "position": 2, "name": "France", "item": "{{ $isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en' }}" },
-                                        { "@type": "ListItem", "position": 3, "name": "{{ $isFr ? 'Titre de séjour' : 'Residence permits' }}", "item": "{{ $canonicalUrl }}" }
-                                    ]
-                                },
-                                {
-                                    "@type": "FAQPage",
-                                    "mainEntity": [
-                                        @foreach($faqs as $faq)
+                                    {
+                                        "@context": "https://schema.org",
+                                        "@graph": [
                                             {
-                                                "@type": "Question",
-                                                "name": "{{ $faq['q'] }}",
-                                                "acceptedAnswer": { "@type": "Answer", "text": "{{ trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))) }}" }
-                                            }@if(!$loop->last),@endif
-                                        @endforeach
-                                    ]
-                                }
-                            ]
-                        }
-                        </script>
+                                                "@type": "WebPage",
+                                                "name": "{{ $title }}",
+                                                "description": "{{ $metaDesc }}",
+                                                "url": "{{ $canonicalUrl }}",
+                                                "inLanguage": "{{ $isFr ? 'fr' : 'en' }}",
+                                                "publisher": { "@type": "Organization", "name": "{{ $siteName }}", "url": "https://fluencefrancaise.fr" }
+                                            },
+                                            {
+                                                "@type": "BreadcrumbList",
+                                                "itemListElement": [
+                                                    { "@type": "ListItem", "position": 1, "name": "{{ $isFr ? 'Accueil' : 'Home' }}", "item": "{{ $isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en' }}" },
+                                                    { "@type": "ListItem", "position": 2, "name": "France", "item": "{{ $isFr ? 'https://fluencefrancaise.fr/fr' : 'https://fluencefrancaise.fr/en' }}" },
+                                                    { "@type": "ListItem", "position": 3, "name": "{{ $isFr ? 'Titre de séjour' : 'Residence permits' }}", "item": "{{ $canonicalUrl }}" }
+                                                ]
+                                            },
+                                            {
+                                                "@type": "FAQPage",
+                                                "mainEntity": [
+                                                    @foreach($faqs as $faq)
+                                                        {
+                                                            "@type": "Question",
+                                                            "name": "{{ $faq['q'] }}",
+                                                            "acceptedAnswer": { "@type": "Answer", "text": "{{ trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))) }}" }
+                                                        }@if(!$loop->last),@endif
+                                                    @endforeach
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                    </script>
     @endunless
 
     @include('partials.theme')

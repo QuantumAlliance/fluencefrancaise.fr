@@ -25,6 +25,9 @@
     $tcfUrl = $isFr ? '/fr/tcf-irn' : '/en/tcf-irn';
     $tefUrl = $isFr ? '/fr/tef-irn' : '/en/tef-irn';
     $delfUrl = $isFr ? '/fr/delf' : '/en/delf';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 @endphp
 <html lang="{{ $isFr ? 'fr' : 'en' }}">
 
@@ -33,7 +36,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- SEO Meta Tags -->
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
@@ -45,7 +48,7 @@
     @include('partials.social-meta', [
         'ogType' => 'article',
         'ogUrl' => $canonicalUrl,
-        'ogTitle' => $isFr ? $title : $title . ' | ' . $siteName,
+        'ogTitle' => $title,
         'ogDescription' => $metaDesc,
         'ogSiteName' => $siteName,
     ])
@@ -72,23 +75,27 @@
                 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a'])))],
             ];
         }
+        $courseSchema = [
+            '@type' => 'Course',
+            'name' => $title,
+            'description' => $metaDesc,
+            'url' => $canonicalUrl,
+            'inLanguage' => $isFr ? 'fr' : 'en',
+            'provider' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+            'courseMode' => 'online',
+            'hasCourseInstance' => [
+                ['@type' => 'CourseInstance', 'name' => $isFr ? 'Particulier standard' : 'Standard one-on-one', 'courseMode' => 'online'],
+                ['@type' => 'CourseInstance', 'name' => $isFr ? 'Particulier 2 heures' : '2-hour one-on-one', 'courseMode' => 'online'],
+                ['@type' => 'CourseInstance', 'name' => $isFr ? 'Mini-groupe' : 'Small group', 'courseMode' => 'online'],
+            ],
+        ];
+        if (!$isFr) {
+            $courseSchema['dateModified'] = $updatedIso;
+        }
         $schema = [
             '@context' => 'https://schema.org',
             '@graph' => [
-                [
-                    '@type' => 'Course',
-                    'name' => $title,
-                    'description' => $metaDesc,
-                    'url' => $canonicalUrl,
-                    'inLanguage' => $isFr ? 'fr' : 'en',
-                    'provider' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
-                    'courseMode' => 'online',
-                    'hasCourseInstance' => [
-                        ['@type' => 'CourseInstance', 'name' => $isFr ? 'Particulier standard' : 'Standard one-on-one', 'courseMode' => 'online'],
-                        ['@type' => 'CourseInstance', 'name' => $isFr ? 'Particulier 2 heures' : '2-hour one-on-one', 'courseMode' => 'online'],
-                        ['@type' => 'CourseInstance', 'name' => $isFr ? 'Mini-groupe' : 'Small group', 'courseMode' => 'online'],
-                    ],
-                ],
+                $courseSchema,
                 [
                     '@type' => 'BreadcrumbList',
                     'itemListElement' => [
@@ -101,17 +108,24 @@
         ];
     @endphp
     <script
-        type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
 
     @include('partials.favicon')
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.online-french-classes-en-styles')
+    @endunless
     @include('partials.custom-scripts-head')
 </head>
 
 <body class="antialiased bg-white">
     @include('partials.custom-scripts-body')
-    <div class="landing-page">
+    <div class="landing-page min-h-screen flex flex-col">
         @include('partials.header')
+
+        @unless($isFr)
+            @include('partials.online-french-classes-en')
+        @else
 
         <!-- ===== HERO ===== -->
         <section class="relative overflow-hidden bg-white pt-32 md:pt-40 pb-14 md:pb-20">
@@ -583,6 +597,7 @@
                 </p>
             </div>
         </section>
+        @endunless
 
         @include('partials.footer')
     </div>
