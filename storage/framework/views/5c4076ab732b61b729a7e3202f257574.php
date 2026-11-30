@@ -32,6 +32,9 @@
     $contactUrl = $isFr ? '/fr/contact' : '/en/contact';
     $referralUrl = $isFr ? '/fr/contact/#parrainage' : '/en/contact#referral';
     $spCards = 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34501';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
 
@@ -115,18 +118,56 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <?php echo $__env->make('partials.favicon', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
-    <title><?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?></title>
+    <title><?php echo e($title); ?></title>
     <meta name="description" content="<?php echo e($metaDesc); ?>">
     <link rel="canonical" href="<?php echo e($canonicalUrl); ?>">
     <link rel="alternate" hreflang="fr" href="<?php echo e($frUrl); ?>">
     <link rel="alternate" hreflang="en" href="<?php echo e($enUrl); ?>">
     <link rel="alternate" hreflang="x-default" href="<?php echo e($enUrl); ?>">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo e($isFr ? $title : $title . ' | ' . $siteName); ?>">
+    <meta property="og:title" content="<?php echo e($title); ?>">
     <meta property="og:description" content="<?php echo e($metaDesc); ?>">
     <meta property="og:url" content="<?php echo e($canonicalUrl); ?>">
     <meta property="og:site_name" content="<?php echo e($siteName); ?>">
 
+    <?php if (! ($isFr)): ?>
+        <?php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'WebPage',
+                        'name' => $title,
+                        'description' => $metaDesc,
+                        'url' => $canonicalUrl,
+                        'inLanguage' => 'en',
+                        'dateModified' => $updatedIso,
+                        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'France', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => 'Residence permits', 'item' => $canonicalUrl],
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        'mainEntity' => array_map(fn ($faq) => [
+                            '@type' => 'Question',
+                            'name' => $faq['q'],
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))),
+                            ],
+                        ], $faqs),
+                    ],
+                ],
+            ];
+        ?>
+        <script type="application/ld+json"><?php echo json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?></script>
+    <?php else: ?>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -162,15 +203,25 @@
         ]
     }
     </script>
+    <?php endif; ?>
 
     <?php echo $__env->make('partials.theme', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php if (! ($isFr)): ?>
+        <?php echo $__env->make('partials.french-residence-permit-language-en-styles', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+    <?php endif; ?>
+    <?php echo $__env->make('partials.custom-scripts-head', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 </head>
 
 <body class="antialiased bg-white text-slate-800 font-sans selection:bg-[#0055A4] selection:text-white">
+    <?php echo $__env->make('partials.custom-scripts-body', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 
     <div class="landing-page min-h-screen flex flex-col justify-between">
         <div>
             <?php echo $__env->make('partials.header', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+
+            <?php if (! ($isFr)): ?>
+                <?php echo $__env->make('partials.french-residence-permit-language-en', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+            <?php else: ?>
 
             <!-- hero banner -->
             <section
@@ -772,6 +823,7 @@
                     </div>
                 </div>
             </section>
+            <?php endif; ?>
         </div>
 
         <?php echo $__env->make('partials.footer', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

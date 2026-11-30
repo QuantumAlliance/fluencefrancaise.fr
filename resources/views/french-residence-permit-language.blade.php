@@ -32,6 +32,9 @@
     $contactUrl = $isFr ? '/fr/contact' : '/en/contact';
     $referralUrl = $isFr ? '/fr/contact/#parrainage' : '/en/contact#referral';
     $spCards = 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34501';
+    // Retain the published date until this revision is published.
+    $updatedIso = '2026-11-12';
+    $updatedLabel = 'Updated 12 November 2026';
 
     $link = 'class="font-semibold text-[#0055A4] hover:underline"';
 
@@ -115,18 +118,56 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.favicon')
-    <title>{{ $isFr ? $title : $title . ' | ' . $siteName }}</title>
+    <title>{{ $title }}</title>
     <meta name="description" content="{{ $metaDesc }}">
     <link rel="canonical" href="{{ $canonicalUrl }}">
     <link rel="alternate" hreflang="fr" href="{{ $frUrl }}">
     <link rel="alternate" hreflang="en" href="{{ $enUrl }}">
     <link rel="alternate" hreflang="x-default" href="{{ $enUrl }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ $isFr ? $title : $title . ' | ' . $siteName }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDesc }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="{{ $siteName }}">
 
+    @unless($isFr)
+        @php
+            $jsonLd = [
+                '@context' => 'https://schema.org',
+                '@graph' => [
+                    [
+                        '@type' => 'WebPage',
+                        'name' => $title,
+                        'description' => $metaDesc,
+                        'url' => $canonicalUrl,
+                        'inLanguage' => 'en',
+                        'dateModified' => $updatedIso,
+                        'publisher' => ['@type' => 'Organization', 'name' => $siteName, 'url' => 'https://fluencefrancaise.fr'],
+                    ],
+                    [
+                        '@type' => 'BreadcrumbList',
+                        'itemListElement' => [
+                            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 2, 'name' => 'France', 'item' => 'https://fluencefrancaise.fr/en'],
+                            ['@type' => 'ListItem', 'position' => 3, 'name' => 'Residence permits', 'item' => $canonicalUrl],
+                        ],
+                    ],
+                    [
+                        '@type' => 'FAQPage',
+                        'mainEntity' => array_map(fn ($faq) => [
+                            '@type' => 'Question',
+                            'name' => $faq['q'],
+                            'acceptedAnswer' => [
+                                '@type' => 'Answer',
+                                'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a']))),
+                            ],
+                        ], $faqs),
+                    ],
+                ],
+            ];
+        @endphp
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @else
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -162,15 +203,25 @@
         ]
     }
     </script>
+    @endunless
 
     @include('partials.theme')
+    @unless($isFr)
+        @include('partials.french-residence-permit-language-en-styles')
+    @endunless
+    @include('partials.custom-scripts-head')
 </head>
 
 <body class="antialiased bg-white text-slate-800 font-sans selection:bg-[#0055A4] selection:text-white">
+    @include('partials.custom-scripts-body')
 
     <div class="landing-page min-h-screen flex flex-col justify-between">
         <div>
             @include('partials.header')
+
+            @unless($isFr)
+                @include('partials.french-residence-permit-language-en')
+            @else
 
             <!-- hero banner -->
             <section
@@ -726,6 +777,7 @@
                     </div>
                 </div>
             </section>
+            @endunless
         </div>
 
         @include('partials.footer')
