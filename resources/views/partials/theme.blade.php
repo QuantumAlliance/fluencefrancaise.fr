@@ -384,7 +384,8 @@
     .fide-container,
     .guide-container,
     .exam-container,
-    .tef-container {
+    .tef-container,
+    .service-container {
         width: 100%;
         max-width: 1200px;
         margin-inline: auto;
@@ -399,7 +400,8 @@
         .fide-container,
         .guide-container,
         .exam-container,
-        .tef-container {
+        .tef-container,
+        .service-container {
             padding-inline: 1.5rem;
         }
     }
@@ -412,7 +414,8 @@
         .fide-container,
         .guide-container,
         .exam-container,
-        .tef-container {
+        .tef-container,
+        .service-container {
             padding-inline: 2rem;
         }
     }

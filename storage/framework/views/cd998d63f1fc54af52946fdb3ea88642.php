@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .service-page-spec .service-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .service-page-spec section[id] {
         scroll-margin-top: 7rem;
     }
@@ -208,10 +203,6 @@
     }
 
     @media (max-width: 600px) {
-        .service-page-spec .service-container {
-            width: calc(100% - 2rem);
-        }
-
         .service-page-spec .service-section {
             padding-block: 2.5rem;
         }
