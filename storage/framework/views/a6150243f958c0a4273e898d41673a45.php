@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .residence-permit-spec .goal-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .residence-permit-spec section[id] {
         scroll-margin-top: 7rem;
     }
@@ -57,7 +52,7 @@
         line-height: 1.75;
     }
 
-    .residence-permit-spec .goal-section p + p {
+    .residence-permit-spec .goal-section p+p {
         margin-top: 1rem;
     }
 
@@ -201,10 +196,6 @@
     }
 
     @media (max-width: 600px) {
-        .residence-permit-spec .goal-container {
-            width: calc(100% - 2rem);
-        }
-
         .residence-permit-spec .goal-section {
             padding-block: 2.5rem;
         }
@@ -223,5 +214,4 @@
             padding: .625rem .5rem;
         }
     }
-</style>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/french-residence-permit-language-en-styles.blade.php ENDPATH**/ ?>
+</style><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/french-residence-permit-language-en-styles.blade.php ENDPATH**/ ?>

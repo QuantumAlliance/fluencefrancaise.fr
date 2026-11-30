@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .delf-b1-page .delf-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .delf-b1-page section[id] {
         scroll-margin-top: 7rem;
     }
@@ -184,10 +179,6 @@
     }
 
     @media (max-width: 600px) {
-        .delf-b1-page .delf-container {
-            width: calc(100% - 2rem);
-        }
-
         .delf-b1-page .delf-section {
             padding-block: 2.5rem;
         }

@@ -1,6 +1,5 @@
 <style>
     .tcf-irn-spec { flex: 1; color: var(--ink); }
-    .tcf-irn-spec .exam-container { width: min(100% - 3rem, 60rem); margin-inline: auto; }
     .tcf-irn-spec .exam-section { padding-block: 4rem; border-bottom: 1px solid #e2e8f0; }
     .tcf-irn-spec .exam-section:nth-of-type(even) { background: var(--mist); }
     .tcf-irn-spec .exam-hero { padding-top: 9rem; }
@@ -33,7 +32,6 @@
     .tcf-irn-spec .exam-level-note { margin-top: 1.5rem; }
     .tcf-irn-spec .exam-sources { margin-top: 1.5rem; font-size: .875rem; }
     @media (max-width: 600px) {
-        .tcf-irn-spec .exam-container { width: calc(100% - 2rem); }
         .tcf-irn-spec .exam-section { padding-block: 2.5rem; }
         .tcf-irn-spec .exam-hero { padding-top: 7rem; }
         .tcf-irn-spec .exam-facts { grid-template-columns: 1fr; gap: .75rem; }

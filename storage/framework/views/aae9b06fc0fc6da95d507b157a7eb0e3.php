@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .swiss-citizenship-spec .goal-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .swiss-citizenship-spec section[id] {
         scroll-margin-top: 7rem;
     }
@@ -57,7 +52,7 @@
         line-height: 1.75;
     }
 
-    .swiss-citizenship-spec .goal-section p + p {
+    .swiss-citizenship-spec .goal-section p+p {
         margin-top: 1rem;
     }
 
@@ -173,10 +168,6 @@
     }
 
     @media (max-width: 600px) {
-        .swiss-citizenship-spec .goal-container {
-            width: calc(100% - 2rem);
-        }
-
         .swiss-citizenship-spec .goal-section {
             padding-block: 2.5rem;
         }
@@ -195,5 +186,4 @@
             padding: .625rem .5rem;
         }
     }
-</style>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/swiss-citizenship-en-styles.blade.php ENDPATH**/ ?>
+</style><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/swiss-citizenship-en-styles.blade.php ENDPATH**/ ?>

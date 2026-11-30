@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .c-permit-spec .goal-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .c-permit-spec section[id] {
         scroll-margin-top: 7rem;
     }
@@ -57,7 +52,7 @@
         line-height: 1.75;
     }
 
-    .c-permit-spec .goal-section p + p {
+    .c-permit-spec .goal-section p+p {
         margin-top: 1rem;
     }
 
@@ -204,10 +199,6 @@
     }
 
     @media (max-width: 600px) {
-        .c-permit-spec .goal-container {
-            width: calc(100% - 2rem);
-        }
-
         .c-permit-spec .goal-section {
             padding-block: 2.5rem;
         }

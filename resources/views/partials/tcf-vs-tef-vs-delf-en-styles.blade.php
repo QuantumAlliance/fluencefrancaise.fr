@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .guide-compare-spec .guide-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .guide-compare-spec section[id],
     .guide-compare-spec h3[id] {
         scroll-margin-top: 7rem;
@@ -67,7 +62,7 @@
         line-height: 1.75;
     }
 
-    .guide-compare-spec .guide-section p + p {
+    .guide-compare-spec .guide-section p+p {
         margin-top: 1rem;
     }
 
@@ -190,10 +185,6 @@
     }
 
     @media (max-width: 600px) {
-        .guide-compare-spec .guide-container {
-            width: calc(100% - 2rem);
-        }
-
         .guide-compare-spec .guide-section {
             padding-block: 2.5rem;
         }

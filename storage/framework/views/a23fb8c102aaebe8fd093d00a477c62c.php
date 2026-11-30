@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .guide-citizenship-spec .guide-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .guide-citizenship-spec section[id] {
         scroll-margin-top: 7rem;
     }
@@ -57,7 +52,7 @@
         line-height: 1.75;
     }
 
-    .guide-citizenship-spec .guide-section p + p {
+    .guide-citizenship-spec .guide-section p+p {
         margin-top: 1rem;
     }
 
@@ -184,10 +179,6 @@
     }
 
     @media (max-width: 600px) {
-        .guide-citizenship-spec .guide-container {
-            width: calc(100% - 2rem);
-        }
-
         .guide-citizenship-spec .guide-section {
             padding-block: 2.5rem;
         }
@@ -201,5 +192,4 @@
             padding: .625rem .5rem;
         }
     }
-</style>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/french-citizenship-en-styles.blade.php ENDPATH**/ ?>
+</style><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/french-citizenship-en-styles.blade.php ENDPATH**/ ?>

@@ -4,11 +4,6 @@
         color: var(--ink);
     }
 
-    .delf-a2-page .delf-container {
-        width: min(100% - 3rem, 60rem);
-        margin-inline: auto;
-    }
-
     .delf-a2-page section[id] {
         scroll-margin-top: 7rem;
     }
@@ -176,10 +171,6 @@
     }
 
     @media (max-width: 600px) {
-        .delf-a2-page .delf-container {
-            width: calc(100% - 2rem);
-        }
-
         .delf-a2-page .delf-section {
             padding-block: 2.5rem;
         }
@@ -210,5 +201,4 @@
             width: 22%;
         }
     }
-</style>
-<?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/delf-a2-en-styles.blade.php ENDPATH**/ ?>
+</style><?php /**PATH C:\Sushil Hemrom\fluencefrancaise\fluencefrancaise\resources\views/partials/delf-a2-en-styles.blade.php ENDPATH**/ ?>
