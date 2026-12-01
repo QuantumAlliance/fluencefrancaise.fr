@@ -14,6 +14,8 @@
     $faqContactUrl = $contactUrl ?? $defaultContactUrl;
     $faqItems = $faqs ?? [];
     $faqSectionId = $sectionId ?? "faq";
+    // Opt-in: wrap each question in an <h3> (spec pages mark FAQ questions as H3). Visual is unchanged.
+    $faqQuestionHeading = $questionHeading ?? false;
     $faqSectionClass = $sectionClass ?? "py-16 sm:py-24 bg-white border-b border-slate-100";
     $faqContainerClass = $containerClass ?? "container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl";
     $componentUid = 'faq_' . substr(md5($faqSectionId . count($faqItems)), 0, 6);
@@ -72,6 +74,7 @@
                         $itemId = "{$componentUid}_item_{$idx}";
                     @endphp
                     <div class="group">
+                        @if($faqQuestionHeading)<h3 style="font:inherit;letter-spacing:inherit;margin:0">@endif
                         <button type="button" onclick="toggleFaqItem('{{ $itemId }}')"
                             class="w-full py-5 sm:py-6 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-[15px] md:text-base text-[#10233e] hover:text-[#0055A4] transition-colors focus:outline-none"
                             aria-expanded="false" id="btn_{{ $itemId }}">
@@ -83,6 +86,7 @@
                                 </svg>
                             </span>
                         </button>
+                        @if($faqQuestionHeading)</h3>@endif
                         <div id="content_{{ $itemId }}"
                             class="hidden pb-6 pr-4 sm:pr-8 text-sm sm:text-[15px] text-slate-600 leading-relaxed font-normal">
                             {!! is_string($a) ? $a : '' !!}

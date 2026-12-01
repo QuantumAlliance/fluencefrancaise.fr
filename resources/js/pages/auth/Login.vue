@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col min-h-screen">
+  <div class="login-page-root flex flex-col min-h-screen">
     <PublicHeader />
     <div class="flex-grow flex items-center justify-center bg-[#f4f7fb] px-4 pt-40 pb-12">
       <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md">
@@ -138,3 +138,10 @@ const handleLogin = async () => {
   }
 }
 </script>
+
+<style scoped>
+/* Login page only: restore unprefixed backdrop-filter stripped by CSS minification on PublicHeader. */
+.login-page-root :deep(.header-container.is-scrolled .header-pill) {
+  backdrop-filter: blur(18px) saturate(180%);
+}
+</style>
