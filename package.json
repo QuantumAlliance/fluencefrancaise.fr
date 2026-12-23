@@ -2,10 +2,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node init && vite",
-    "build": "node init && vite build",
-    "dev:all": "node init && concurrently \"npm run dev\" \"php artisan serve\"",
-    "dev:full": "node init && powershell -ExecutionPolicy Bypass -File scripts/dev-all.ps1"
+    "dev": "vite",
+    "build": "vite build",
+    "dev:all": "concurrently \"npm run dev\" \"php artisan serve\"",
+    "dev:full": "powershell -ExecutionPolicy Bypass -File scripts/dev-all.ps1"
   },
   "dependencies": {
     "@tinymce/tinymce-vue": "^6.3.0",
